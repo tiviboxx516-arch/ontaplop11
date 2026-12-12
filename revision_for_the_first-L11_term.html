@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision for the first term - Ôn tập Cuối kỳ I Tiếng Anh 11</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --violet: #7c3aed;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --rose: #ef4444;
+      --rose-soft: #fef2f2;
+      --sky: #0ea5e9;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-grad: linear-gradient(135deg, #f0f7ff 0%, #e0e7ff 50%, #fdf2f8 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --shadow-card: 0 12px 32px -6px rgba(30, 41, 59, 0.08), 0 4px 12px -4px rgba(30, 41, 59, 0.04);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-grad);
+      color: var(--slate-800);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Confetti & Toast */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: var(--slate-900);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      border-left: 4px solid var(--primary);
+      animation: popIn 0.22s ease-out;
+    }
+    .toast.success { border-left-color: var(--emerald); }
+    .toast.error { border-left-color: var(--rose); }
+    .toast.warning { border-left-color: var(--amber); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header (Matches Mid-Term 1 Glassmorphism Header) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e0e7ff;
+      box-shadow: 0 2px 12px rgba(79, 70, 229, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+    }
+
+    .timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .timer-chip.urgent {
+      background: var(--rose-soft);
+      color: #b91c1c;
+      border-color: #fecaca;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sound {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+    .btn-sound:hover { background: var(--primary-soft); color: var(--primary); }
+
+    .btn-teacher {
+      background: var(--amber-soft);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .btn-teacher:hover { background: #fef3c7; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(79, 70, 229, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--slate-700);
+      border-color: var(--slate-200);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--slate-100);
+      border-color: var(--slate-300);
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 10px; }
+
+    /* Main Container & Screens */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: popIn 0.28s ease-out; }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+    }
+
+    /* Welcome Screen */
+    .welcome-box {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border: 1px solid #c7d2fe;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+
+    .welcome-sub {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--slate-200);
+      font-size: 14.5px;
+      font-weight: 500;
+      font-family: inherit;
+      background: #fff;
+      color: var(--slate-900);
+      transition: all 0.16s;
+    }
+    .input-ctrl:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .class-combo {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toggle-banner {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(238, 242, 255, 0.75);
+      border: 1px solid #e0e7ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--slate-300);
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Mode Cards (Matches Mid-Term 1 3-Mode Layout) */
+    .mode-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-btn-card {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 2px solid #e0e7ff;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .mode-btn-card:hover {
+      border-color: var(--primary);
+      background: rgba(238, 242, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .mode-btn-card.mock {
+      border-color: #ffe4e6;
+      background: linear-gradient(90deg, rgba(255, 241, 242, 0.65), rgba(255, 251, 235, 0.65));
+    }
+    .mode-btn-card.mock:hover {
+      border-color: var(--rose);
+    }
+
+    .mode-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .topic-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 2px solid #d1fae5;
+      background: #fff;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .topic-grid { grid-template-columns: 1fr; }
+    }
+
+    .topic-item-btn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: none;
+      background: var(--emerald-soft);
+      color: #065f46;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s;
+      text-align: left;
+    }
+    .topic-item-btn:hover {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .topic-count {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.85);
+      color: #065f46;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Quiz Layout (2-Column Matches Mid-Term 1) */
+    .quiz-hud-bar {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .quiz-grid-2col { grid-template-columns: 1fr; }
+    }
+
+    .passage-card {
+      background: rgba(238, 242, 255, 0.55);
+      border: 1px solid #c7d2fe;
+      border-left: 5px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .passage-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 6px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--slate-800);
+    }
+    .passage-scroll p { margin-bottom: 10px; }
+
+    .q-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .q-badge-num {
+      padding: 6px 14px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .q-badge-sec {
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .q-instruction {
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .q-prompt-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* Structured Arrangement Utterance Box */
+    .utterance-box {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--slate-800);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .utterance-line {
+      padding: 6px 10px;
+      background: #fff;
+      border-radius: 9px;
+      border: 1px solid #eef2ff;
+    }
+
+    /* Options */
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 2px solid var(--slate-200);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-card:hover:not(:disabled) {
+      border-color: #818cf8;
+      background: rgba(238, 242, 255, 0.45);
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--slate-900);
+      font-weight: 600;
+    }
+    .opt-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .opt-card.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .opt-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-card.selected .opt-circle { background: var(--primary); color: #fff; }
+    .opt-card.correct .opt-circle { background: var(--emerald); color: #fff; }
+    .opt-card.wrong .opt-circle { background: var(--rose); color: #fff; }
+
+    .instant-exp-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: 15px;
+      font-size: 14px;
+      border: 1.5px solid;
+      animation: popIn 0.2s ease-out;
+    }
+
+    /* Writing Task Card */
+    .writing-task-block {
+      background: #f8fafc;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      background: #fff;
+      font-size: 13.5px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .spec-table th, .spec-table td {
+      border: 1px solid var(--slate-200);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .spec-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      width: 32%;
+      font-weight: 700;
+    }
+
+    .writing-area {
+      width: 100%;
+      min-height: 155px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-200);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin-top: 10px;
+      resize: vertical;
+      transition: border-color 0.16s;
+    }
+    .writing-area:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .wc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .wc-badge-ok {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .wc-badge-warn {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      margin-top: 22px;
+      border-top: 1px solid var(--slate-100);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sticky Right Sidebar Palette */
+    .palette-sidebar {
+      position: sticky;
+      top: 78px;
+      padding: 20px;
+    }
+
+    .palette-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--slate-100);
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin: 10px 0 14px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .pal-cell {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--slate-200);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .pal-cell:hover { border-color: var(--primary); }
+    .pal-cell.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .pal-cell.flagged {
+      background: var(--amber);
+      border-color: #d97706;
+      color: var(--slate-900);
+      font-weight: 800;
+    }
+    .pal-cell.active {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+      transform: scale(1.05);
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score-ring-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+
+    .score-ring {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+    }
+    .score-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+    @media (max-width: 520px) {
+      .stat-cards-3 { grid-template-columns: 1fr; }
+    }
+
+    .stat-mini {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid;
+    }
+
+    .review-card {
+      padding: 18px;
+      border-radius: 18px;
+      border: 2px solid;
+      margin-bottom: 14px;
+    }
+    .review-card.ok {
+      border-color: #a7f3d0;
+      background: rgba(236, 253, 245, 0.35);
+    }
+    .review-card.bad {
+      border-color: #fecaca;
+      background: rgba(254, 242, 242, 0.35);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-panel {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.22s ease-out;
+    }
+
+    .code-pre {
+      background: var(--slate-900);
+      color: #6ee7b7;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 8px 0;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .admin-table th, .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: left;
+    }
+    .admin-table th {
+      background: var(--slate-100);
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="toast-container"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">11</div>
+      <div>
+        <div class="brand-meta">Trường THPT Hoành Bồ • GV: Trần Thị Hải Như</div>
+        <div class="brand-title">REVISION FOR THE FIRST TERM (ENGLISH 11)</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div id="hdr-student-badge" class="hud-chip" style="display:none;">
+        <span>👤</span>
+        <span id="hdr-student-text"></span>
+      </div>
+
+      <div id="hdr-timer-badge" class="timer-chip" style="display:none;">
+        <span>⏱️</span>
+        <span id="hdr-timer-text">60:00</span>
+      </div>
+
+      <button class="btn btn-sound" onclick="toggleSound()">
+        <span id="sound-ico">🔊</span>
+        <span id="sound-txt">Âm thanh: Bật</span>
+      </button>
+
+      <button class="btn btn-teacher" onclick="openTeacherModal()">
+        <span>⚙️</span>
+        <span>Google Sheet & GV</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="main-wrap">
+
+  <!-- SCREEN 1: WELCOME / LOGIN -->
+  <section id="screen-welcome" class="screen active">
+    <div class="glass-card welcome-box">
+      <div style="text-align:center;">
+        <span class="pill-tag">Năm học 2026 – 2027 • Đề cương ôn tập cuối học kỳ I</span>
+        <h1 class="welcome-title">Hệ Thống Ôn Tập Cuối Học Kỳ I — Tiếng Anh 11</h1>
+        <p class="welcome-sub">
+          Trọn bộ 72 câu trắc nghiệm (Grammar & Vocabulary, Reading, Arrangement) + 2 bài viết luận có chấm điểm, giải thích chi tiết và tự động lưu vào Google Sheet.
+        </p>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="inp-student-name">Họ và tên học sinh <span style="color:var(--rose)">*</span></label>
+          <input type="text" id="inp-student-name" class="input-ctrl" placeholder="Ví dụ: Nguyễn Minh Anh">
+        </div>
+        <div>
+          <label class="field-label" for="sel-student-class">Lớp <span style="color:var(--rose)">*</span></label>
+          <div class="class-combo">
+            <select id="sel-student-class" class="input-ctrl" style="width:48%;" onchange="syncClassInput()">
+              <option value="11A4" selected>11A4</option>
+              <option value="11A5">11A5</option>
+              <option value="11A1">11A1</option>
+              <option value="11A2">11A2</option>
+              <option value="11A3">11A3</option>
+              <option value="11A6">11A6</option>
+              <option value="11A7">11A7</option>
+              <option value="11A8">11A8</option>
+              <option value="OTHER">Khác...</option>
+            </select>
+            <input type="text" id="inp-student-class" class="input-ctrl" style="width:52%;" value="11A4" placeholder="Nhập lớp">
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-banner">
+        <div>
+          <div style="font-size:14px; font-weight:800; color:#1e1b4b;">Chế độ chấm điểm tức thì (Khi luyện tập)</div>
+          <div style="font-size:12.5px; color:var(--primary);">Hiển thị ngay đáp án đúng/sai và lời giải thích chi tiết ngay khi chọn (không áp dụng cho Thi thử 60 phút).</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chk-instant" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:var(--slate-500); margin-bottom:12px;">
+        Chọn chế độ làm bài:
+      </div>
+
+      <div class="mode-stack">
+        <!-- Mode 1: Mock Exam 60 mins -->
+        <button class="mode-btn-card mock" onclick="startSession('MOCK_EXAM')">
+          <div style="display:flex; align-items:center; gap:15px;">
+            <div class="mode-icon-box" style="background:#ffe4e6; color:#e11d48;">⏱️</div>
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:16.5px; font-weight:800; color:var(--slate-900);">Thi thử Toàn diện (60 phút)</span>
+                <span style="padding:2px 9px; border-radius:999px; background:#e11d48; color:#fff; font-size:11px; font-weight:800;">BẤM GIỜ THI THẬT</span>
+              </div>
+              <p style="font-size:13px; color:var(--slate-600); margin-top:2px;">
+                Trọn vẹn 72 câu trắc nghiệm + 2 bài viết luận • Xem điểm, lời giải & tự động gửi Google Sheet sau khi nộp bài.
+              </p>
+            </div>
+          </div>
+          <span style="font-size:20px; font-weight:800; color:#e11d48;">→</span>
+        </button>
+
+        <!-- Mode 2: Practice All -->
+        <button class="mode-btn-card" onclick="startSession('PRACTICE_ALL')">
+          <div style="display:flex; align-items:center; gap:15px;">
+            <div class="mode-icon-box" style="background:var(--primary-soft); color:var(--primary);">📚</div>
+            <div>
+              <div style="font-size:16.5px; font-weight:800; color:var(--slate-900);">Luyện tập Toàn bộ Đề cương (Tự do)</div>
+              <p style="font-size:13px; color:var(--slate-600); margin-top:2px;">
+                Ôn luyện toàn bộ 72 câu hỏi + 2 bài Writing • Không giới hạn thời gian, hỗ trợ kiểm tra đáp án ngay.
+              </p>
+            </div>
+          </div>
+          <span style="font-size:20px; font-weight:800; color:var(--primary);">→</span>
+        </button>
+
+        <!-- Mode 3: Practice by Topic -->
+        <div class="topic-card">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="mode-icon-box" style="background:var(--emerald-soft); color:var(--emerald);">🎯</div>
+            <div>
+              <div style="font-size:16.5px; font-weight:800; color:var(--slate-900);">Luyện tập Từng phần Chuyên sâu</div>
+              <p style="font-size:13px; color:var(--slate-600);">Chọn một chuyên đề trọng tâm của đề cương cuối học kỳ I để ôn luyện:</p>
+            </div>
+          </div>
+          <div class="topic-grid">
+            <button class="topic-item-btn" onclick="startSession('PART_1')">
+              <span>I. Grammar & Vocabulary</span>
+              <span class="topic-count">50 câu</span>
+            </button>
+            <button class="topic-item-btn" onclick="startSession('PART_2')">
+              <span>II. Reading Comprehension</span>
+              <span class="topic-count">12 câu</span>
+            </button>
+            <button class="topic-item-btn" onclick="startSession('PART_3')">
+              <span>III.1. Writing — Arrangement</span>
+              <span class="topic-count">10 câu</span>
+            </button>
+            <button class="topic-item-btn" onclick="startSession('PART_4')">
+              <span>III.2. Paragraph & Proposal</span>
+              <span class="topic-count">2 bài viết</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="welcome-gsheet-note" style="margin-top:18px; text-align:center; font-size:12.5px; color:var(--slate-500);">
+        🔗 Trạng thái Google Sheet: <strong id="welcome-gsheet-status">Sẵn sàng lưu nội bộ</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ WORKSPACE -->
+  <section id="screen-quiz" class="screen">
+    <!-- Top HUD -->
+    <div class="quiz-hud-bar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="btn btn-outline btn-sm" onclick="confirmExit()">← Thoát</button>
+        <div>
+          <div style="font-size:12px; color:var(--slate-500);">
+            Thí sinh: <strong id="hud-name-class" style="color:var(--slate-900);"></strong>
+          </div>
+          <div id="hud-mode-label" style="font-size:14px; font-weight:800; color:var(--primary);"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="text-align:right;">
+          <div style="font-size:11.5px; color:var(--slate-500); font-weight:600;">Tiến độ trắc nghiệm</div>
+          <div style="font-size:14.5px; font-weight:800;">
+            <span id="hud-done" style="color:var(--primary);">0</span> / <span id="hud-total">72</span> câu
+          </div>
+        </div>
+        <button class="btn btn-emerald" onclick="confirmSubmit()">Nộp bài ✓</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Workspace -->
+    <div class="quiz-grid-2col">
+      <!-- Left: Question / Reading / Writing -->
+      <div>
+        <!-- Reading Passage Box -->
+        <div id="passage-panel" class="passage-card" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px;">
+            <span id="passage-title-badge" style="font-size:12px; font-weight:800; color:var(--primary); background:#fff; padding:4px 10px; border-radius:8px; border:1px solid #c7d2fe;">
+              Reading Passage
+            </span>
+            <button class="btn btn-outline btn-sm" id="btn-collapse-passage" onclick="togglePassage()">Thu gọn bài đọc</button>
+          </div>
+          <div id="passage-body" class="passage-scroll"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="glass-card">
+          <div class="q-header-row">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="q-badge-num" id="q-num-pill">Câu 1</span>
+              <span class="q-badge-sec" id="q-sec-pill">I. Grammar & Vocabulary</span>
+            </div>
+            <button class="btn btn-teacher btn-sm" id="btn-flag-q" onclick="toggleFlag()">
+              <span>🚩</span>
+              <span id="flag-txt">Đánh dấu xem lại</span>
+            </button>
+          </div>
+
+          <!-- MCQ Area -->
+          <div id="mcq-area">
+            <div class="q-instruction" id="q-inst-text"></div>
+            <div class="q-prompt-text" id="q-prompt-text"></div>
+            <div id="q-utterances-box" class="utterance-box" style="display:none;"></div>
+            <div class="options-stack" id="q-options-stack"></div>
+            <div id="q-instant-box" class="instant-exp-box" style="display:none;"></div>
+          </div>
+
+          <!-- Writing Area -->
+          <div id="writing-area" style="display:none;">
+            <div class="q-instruction">III.2. WRITING — PARAGRAPH & PROPOSAL (120–150 WORDS EACH)</div>
+            <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:16px;">
+              Hoàn thành 2 bài viết dưới đây. Hệ thống tự động đếm số từ theo thời gian thực (đạt chuẩn <strong>120–150 từ</strong> sẽ hiện nhãn xanh) và cung cấp bài mẫu tham khảo kèm bản dịch tiếng Việt chi tiết sau khi nộp bài.
+            </p>
+
+            <!-- Writing Task 1 -->
+            <div class="writing-task-block">
+              <div style="font-size:15px; font-weight:800; color:var(--slate-900); margin-bottom:8px;">
+                Task 1: Write a paragraph (120–150 words) about advantages and disadvantages of living in a smart city.
+              </div>
+              <div style="background:#fff; border:1px solid var(--slate-200); border-radius:11px; padding:10px 14px; font-size:13px; color:var(--slate-700);">
+                <strong>Gợi ý cấu trúc đoạn văn trong đề cương:</strong><br>
+                • Smart cities are built……………………………………………………………………………<br>
+                • Let’s start with the advantages. ……………………………………………………………<br>
+                • What about the disadvantages? ………………………………………………………………<br>
+                • In conclusion, …………………………………………………………………………………
+              </div>
+              <textarea id="txt-write-1" class="writing-area" placeholder="Viết đoạn văn tiếng Anh của bạn tại đây (120–150 từ)..." oninput="onWriteInput(1)"></textarea>
+              <div class="wc-bar">
+                <span id="wc-badge-1" class="wc-badge-warn">Số từ: 0 / 120–150 từ</span>
+                <button class="btn btn-outline btn-sm" onclick="insertWritingTemplate(1)">✨ Chèn khung bài viết</button>
+              </div>
+            </div>
+
+            <!-- Writing Task 2 -->
+            <div class="writing-task-block">
+              <div style="font-size:15px; font-weight:800; color:var(--slate-900); margin-bottom:8px;">
+                Task 2: Write a proposal (120–150 words) about organising an ASEAN festival at your school.
+              </div>
+              <table class="spec-table">
+                <tr><th>Topic</th><td>An ASEAN Day</td></tr>
+                <tr><th>Place</th><td>School Hall</td></tr>
+                <tr><th>Time</th><td>The last Sunday of June</td></tr>
+                <tr><th>Duration</th><td>One day</td></tr>
+                <tr><th>Participants / Preparations</th><td>– all students<br>– prepare posters of an ASEAN country for an exhibition<br>– learn to perform traditional dances or songs from ASEAN countries</td></tr>
+                <tr><th>Activities</th><td>– ASEAN exhibition in the morning<br>– traditional music or dance performances</td></tr>
+                <tr><th>Goals</th><td>– to help students learn about ASEAN countries<br>– to offer a variety of extracurricular activities</td></tr>
+                <tr><th>Benefits</th><td>– develop teamwork skills<br>– gain more knowledge about ASEAN</td></tr>
+              </table>
+              <textarea id="txt-write-2" class="writing-area" placeholder="Viết bản đề xuất (Proposal) tiếng Anh của bạn tại đây (120–150 từ)..." oninput="onWriteInput(2)"></textarea>
+              <div class="wc-bar">
+                <span id="wc-badge-2" class="wc-badge-warn">Số từ: 0 / 120–150 từ</span>
+                <button class="btn btn-outline btn-sm" onclick="insertWritingTemplate(2)">✨ Chèn khung đề xuất</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="q-nav-footer">
+            <button class="btn btn-outline" id="btn-prev" onclick="moveStep(-1)">← Câu trước</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" id="btn-go-writing" onclick="goToWriting()">✍️ Chuyển tới Phần Viết</button>
+              <button class="btn btn-primary" id="btn-next" onclick="moveStep(1)">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sticky Question Palette Sidebar -->
+      <aside class="glass-card palette-sidebar">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; color:var(--slate-800);">Bảng câu hỏi</span>
+          <span id="palette-pct" style="font-size:12.5px; font-weight:800; color:var(--primary);">0%</span>
+        </div>
+
+        <div class="palette-legend">
+          <div><span class="legend-dot" style="background:var(--primary);"></span>Đã làm</div>
+          <div><span class="legend-dot" style="background:#fff; border:1px solid var(--slate-300);"></span>Chưa làm</div>
+          <div><span class="legend-dot" style="background:var(--amber);"></span>Xem lại</div>
+        </div>
+
+        <div id="palette-grid" class="palette-grid"></div>
+
+        <button id="pal-btn-writing" class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="goToWriting()">
+          ✍️ Phần III.2: Viết luận (2 bài)
+        </button>
+        <button class="btn btn-emerald" style="width:100%; margin-top:10px;" onclick="confirmSubmit()">
+          Hoàn thành & Nộp bài
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS & DETAILED EXPLANATIONS -->
+  <section id="screen-result" class="screen">
+    <div class="glass-card result-hero">
+      <span class="pill-tag">Kết quả bài làm • Trường THPT Hoành Bồ</span>
+      <h2 id="res-student-heading" style="font-size:23px; font-weight:800; color:var(--slate-900); margin-bottom:4px;"></h2>
+      <p id="res-mode-sub" style="font-size:14px; color:var(--slate-500);"></p>
+
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <div class="score-ring-inner">
+            <span style="font-size:11px; font-weight:800; color:var(--slate-400); text-transform:uppercase;">Điểm số</span>
+            <span id="res-score-val" style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1;">0.0</span>
+            <span style="font-size:12px; font-weight:700; color:var(--slate-400);">/ 10 điểm</span>
+          </div>
+        </div>
+
+        <div class="stat-cards-3">
+          <div class="stat-mini" style="background:var(--emerald-soft); border-color:#a7f3d0;">
+            <div style="font-size:12px; font-weight:700; color:#065f46;">Số câu đúng</div>
+            <div id="res-correct-val" style="font-size:24px; font-weight:800; color:var(--emerald-dark);">0/0</div>
+          </div>
+          <div class="stat-mini" style="background:var(--rose-soft); border-color:#fecaca;">
+            <div style="font-size:12px; font-weight:700; color:#991b1b;">Số câu sai / trống</div>
+            <div id="res-wrong-val" style="font-size:24px; font-weight:800; color:var(--rose);">0</div>
+          </div>
+          <div class="stat-mini" style="background:#f0f9ff; border-color:#bae6fd;">
+            <div style="font-size:12px; font-weight:700; color:#075985;">Thời gian làm</div>
+            <div id="res-time-val" style="font-size:24px; font-weight:800; color:var(--sky);">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="res-banner-msg" style="max-width:640px; margin:0 auto 14px; padding:14px 18px; border-radius:16px; font-weight:700; font-size:14.5px;"></div>
+
+      <div id="res-sync-line" style="font-size:13px; font-weight:600; color:var(--slate-600); margin-bottom:20px;"></div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="backToHome()">🔄 Về trang chủ / Làm bài khác</button>
+        <button class="btn btn-teacher" id="btn-retry-wrong" style="display:none;" onclick="retryWrongOnly()">🎯 Luyện lại các câu làm sai</button>
+      </div>
+    </div>
+
+    <!-- Detailed Review -->
+    <div class="glass-card" style="margin-top:20px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid var(--slate-100);">
+        <h3 style="font-size:19px; font-weight:800; color:var(--slate-900);">Chi tiết bài làm & Lời giải thích</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="rev-flt-all" onclick="renderReview('ALL')">Tất cả</button>
+          <button class="btn btn-outline btn-sm" id="rev-flt-wrong" onclick="renderReview('WRONG')">Chỉ câu sai</button>
+          <button class="btn btn-outline btn-sm" id="rev-flt-correct" onclick="renderReview('CORRECT')">Chỉ câu đúng</button>
+          <button class="btn btn-outline btn-sm" id="rev-flt-writing" onclick="renderReview('WRITING')">Bài mẫu Writing</button>
+        </div>
+      </div>
+      <div id="review-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== CONFIRM MODAL ==================== -->
+<div id="confirm-modal" class="modal-overlay">
+  <div class="modal-panel" style="max-width:440px;">
+    <h3 id="cmodal-title" style="font-size:19px; font-weight:800; color:var(--slate-900); margin-bottom:8px;">Xác nhận nộp bài?</h3>
+    <p id="cmodal-desc" style="font-size:14px; color:var(--slate-600); margin-bottom:22px;"></p>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button class="btn btn-outline" onclick="closeConfirmModal()">Quay lại</button>
+      <button class="btn btn-emerald" id="cmodal-ok-btn">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TEACHER & GOOGLE SHEET MODAL ==================== -->
+<div id="teacher-modal" class="modal-overlay">
+  <div class="modal-panel">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--slate-100);">
+      <div>
+        <h3 style="font-size:19px; font-weight:800; color:var(--slate-900);">Khu Vực Quản Lý Giáo Viên & Google Sheet</h3>
+        <p style="font-size:12px; color:var(--slate-500);">GV: Trần Thị Hải Như • Trường THPT Hoành Bồ</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="closeTeacherModal()">✕ Đóng</button>
+    </div>
+
+    <!-- Passcode Gate -->
+    <div id="teacher-gate" style="max-width:360px; margin:16px auto; text-align:center;">
+      <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+      <h4 style="font-size:16px; font-weight:800; margin-bottom:6px;">Xác thực quyền Giáo viên</h4>
+      <p style="font-size:12.5px; color:var(--slate-500); margin-bottom:14px;">
+        Nhập mật khẩu quản trị để cấu hình link Google Sheet & xuất bảng điểm (Mặc định: <code style="background:var(--slate-100); padding:2px 6px; border-radius:6px; font-weight:800;">admin2026</code>)
+      </p>
+      <input type="password" id="inp-teacher-pwd" class="input-ctrl" style="text-align:center; font-weight:800; letter-spacing:2px; margin-bottom:12px;" placeholder="••••••••">
+      <button class="btn btn-primary" style="width:100%;" onclick="unlockTeacher()">Đăng nhập quản trị</button>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacher-body" style="display:none;">
+      <div style="padding:16px; border-radius:16px; background:var(--primary-soft); border:1px solid #c7d2fe; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:14px; color:#1e1b4b;">🔗 Liên kết Google Apps Script Web App URL:</strong>
+          <button class="btn btn-outline btn-sm" onclick="toggleScriptGuide()">📖 Hướng dẫn tạo link 1 chạm</button>
+        </div>
+        <p style="font-size:12.5px; color:var(--slate-700); margin-bottom:10px;">
+          Dán URL Web App của Google Sheet vào đây để hệ thống tự động ghi nhận điểm số của học sinh ngay khi các em nộp bài:
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="url" id="inp-gsheet-link" class="input-ctrl" style="flex:1; min-width:220px;" placeholder="https://script.google.com/macros/s/.../exec">
+          <button class="btn btn-primary" onclick="saveGSheetLink()">Lưu cấu hình</button>
+        </div>
+
+        <div id="script-guide-box" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:#fff; border:1px solid #c7d2fe; font-size:12.5px;">
+          <strong>Hướng dẫn thiết lập Google Sheet tự động nhận điểm:</strong>
+          <ol style="margin:6px 0 8px 18px; color:var(--slate-700);">
+            <li>Mở Google Sheet của cô → chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>.</li>
+            <li>Dán đoạn mã sau vào và nhấn <strong>Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web (Web app)</strong>, mục Quyền truy cập chọn <strong>Bất kỳ ai (Anyone)</strong>:</li>
+          </ol>
+          <div class="code-pre" id="code-apps-script">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Thời gian nộp", "Họ và tên", "Lớp", "Chế độ làm bài", "Số câu đúng", "Điểm hệ 10", "Thời gian làm", "Số từ Writing 1", "Số từ Writing 2", "Câu làm sai"]);
+  }
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.timestamp, d.name, d.className, d.mode, d.correctCount, d.score10, d.timeTaken, d.w1Words, d.w2Words, d.wrongList]);
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+}</div>
+          <button class="btn btn-outline btn-sm" onclick="copyScriptSnippet()">📋 Copy mã Apps Script</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h4 style="font-size:15px; font-weight:800;">📊 Bảng điểm lưu trên thiết bị này (<span id="hist-total-num">0</span> lượt)</h4>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-emerald btn-sm" title="Tải xuống bảng điểm định dạng chuẩn Microsoft Excel (.xlsx)" onclick="exportXLSXFile()">📥 Xuất file Excel (.xlsx)</button>
+          <button class="btn btn-outline btn-sm" style="color:var(--rose);" onclick="clearSavedHistory()">🗑️ Xóa lịch sử</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto; border:1px solid var(--slate-200); border-radius:14px;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Chế độ</th>
+              <th>Đúng</th>
+              <th>Điểm</th>
+            </tr>
+          </thead>
+          <tbody id="admin-hist-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT: DATA + ENGINE ==================== -->
+<script>
+// 1. PASSAGES FOR READING COMPREHENSION (Q51 - Q62)
+const PASSAGES = {
+  P1: {
+    title: "Reading 1 (Questions 51–55): Our Home, Our Choice: Breaking the Climate Deadlock",
+    html: `
+      <p style="font-weight:800; color:#1e1b4b; font-size:15.5px;">Our Home, Our Choice: Breaking the Climate Deadlock</p>
+      <p>➢ Climate change threatens our shared planet and requires immediate action. The future of our Earth, <strong>(51) _________</strong> we all share and must protect diligently, depends on the urgent actions we take today. Climate scientists <strong>(52) _________</strong> tirelessly around the world have provided undeniable evidence of alarming global warming trends.</p>
+      <p>➢ Rapidly, effectively, and collaboratively, we must address this unprecedented global environmental crisis with <strong>(53) _________</strong>. Many of our elected political leaders have been <strong>(54) _________</strong> extremely important climate decisions for far too long.</p>
+      <p>➢ We must reach a broad consensus on immediate climate action strategies before it's catastrophically too late. <strong>(55) _________</strong> of the harmful pollution trapped in our atmosphere comes directly from unsustainable human activities. Each small change you make contributes to a greener future. Together, we can protect our home by making sustainable choices every day.</p>
+      <p>❖ <em>Your voice matters in breaking the climate deadlock. Join our movement today and help create a better world for future generations.</em></p>
+    `
+  },
+  P2: {
+    title: "Reading 2 (Questions 56–62): Vietnam's Active Engagement in ASEAN",
+    html: `
+      <p>As a member of the Association of Southeast Asian Nations (ASEAN), Vietnam has been actively involved in regional cooperation and integration. <strong>Its</strong> participation in ASEAN has played a crucial role in shaping the organization’s agenda and fostering closer ties among member states.</p>
+      <p>Vietnam's engagement in ASEAN is <strong>evident</strong> in various areas, particularly in economic development and integration. According to researchers, Vietnam has actively contributed to promoting intra-ASEAN trade and investment. The country has embraced economic reforms, attracting foreign direct investment and creating <strong>favorable</strong> conditions for businesses to thrive. As a result, Vietnam has experienced significant economic growth, contributing to the overall prosperity of the region.</p>
+      <p>Furthermore, the country has actively participated in ASEAN-led initiatives and forums aimed at addressing political and security challenges. The Vietnamese government has been committed to maintaining peace, stability, and cooperation in the region. Vietnam’s involvement in mechanisms like the ASEAN Regional Forum and the ASEAN Defense Ministers' Meeting has also provided a platform for dialogue and cooperation among member states, fostering mutual understanding and strengthening regional security.</p>
+      <p>Vietnam has also been actively collaborating with other ASEAN countries in promoting sustainable development and environmental conservation. The country recognizes the importance of protecting the environment and has made efforts to address climate change and environmental issues. Through initiatives such as the ASEAN Working Group on Climate Change, Vietnam actively contributes to regional efforts in mitigating the impacts of climate change and preserving natural resources.</p>
+      <p style="font-size:12.5px; color:#64748b;"><em>(Adapted from Vietnam News Agency)</em></p>
+    `
+  }
+};
+
+// 2. COMPLETE 72-QUESTION BANK FROM END-OF-TERM 1 OUTLINE
+const QUESTION_BANK = [
+  // PART I: GRAMMAR AND VOCABULARY (1 - 50)
+  { id: 1, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "1. He started eating healthy food and _________ up bad habits.", opts: ["put", "looked", "gave", "took"], ans: 2, exp: "Cụm động từ 'give up' (quá khứ: gave up) nghĩa là từ bỏ thói quen xấu." },
+  { id: 2, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "2. My friend can’t sleep well. She is _________ from stress.", opts: ["suffering", "keeping", "getting", "checking"], ans: 0, exp: "Cấu trúc 'suffer from' nghĩa là chịu đựng, mắc phải (căng thẳng, bệnh tật)." },
+  { id: 3, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "3. The first step to have a healthy lifestyle is paying attention to ingredients and _________, such as vitamins and minerals.", opts: ["nutrition", "nutrients", "nutritional", "nutritious"], ans: 1, exp: "Sau 'ingredients and' cần danh từ số nhiều chỉ các chất dinh dưỡng cụ thể (vitamins and minerals) -> 'nutrients'." },
+  { id: 4, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "4. We had better add more fresh fruits and vegetables to our _________.", opts: ["ingredient", "diet", "recipe", "form"], ans: 1, exp: "'Diet' nghĩa là chế độ ăn uống hằng ngày (add ... to our diet)." },
+  { id: 5, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "5. If you have time, you should choose a sport that is _________ for you to stay healthy.", opts: ["suitable", "enthusiastic", "explainable", "harmful"], ans: 0, exp: "Cấu trúc 'be suitable for' nghĩa là phù hợp với ai/cái gì." },
+  { id: 6, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "6. He _________ his daily habits since he visited his grandfather.", opts: ["changes", "is changing", "changed", "has changed"], ans: 3, exp: "Mệnh đề có 'since + thì Quá khứ đơn' -> vế chính chia thì Hiện tại hoàn thành: 'has changed'." },
+  { id: 7, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "7. It’s necessary for us to do some _________ activities to stay healthy.", opts: ["physics", "physical", "physically", "physicist"], ans: 1, exp: "Trước danh từ 'activities' cần một tính từ -> 'physical activities' (các hoạt động thể chất)." },
+  { id: 8, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "8. In the past, people _________ a lot of clean vegetables and other healthy food.", opts: ["eat", "have eaten", "ate", "are eating"], ans: 2, exp: "Dấu hiệu 'In the past' (trong quá khứ) -> chia thì Quá khứ đơn: 'ate'." },
+  { id: 9, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "9. After _________ she could walk and talk to other people.", opts: ["sleep", "fitness", "treatment", "explanation"], ans: 2, exp: "Sau giới từ 'After' cần danh từ phù hợp ngữ cảnh y tế -> 'treatment' (sự điều trị)." },
+  { id: 10, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "10. _________ are often used to treat infections caused by bacteria.", opts: ["Nutrients", "Minerals", "Diets", "Antibiotics"], ans: 3, exp: "'Antibiotics' (thuốc kháng sinh) được dùng để điều trị các bệnh nhiễm trùng do vi khuẩn gây ra." },
+  { id: 11, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "11. Our parents always think we should follow our dreams and never ask us to follow in their _________.", opts: ["footprints", "feet", "footsteps", "footfalls"], ans: 2, exp: "Thành ngữ 'follow in someone's footsteps' nghĩa là nối bước, nối nghiệp ai." },
+  { id: 12, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "12. The advice that parents _________ us is always helpful because they have experienced it for a long time.", opts: ["take", "give", "make", "get"], ans: 1, exp: "Cụm từ cố định 'give someone advice' nghĩa là đưa ra lời khuyên cho ai." },
+  { id: 13, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "13. Hoa lives in a (an) _________ family that consists of her grandparents, parents and younger sister.", opts: ["traditional", "extended", "nuclear", "natural"], ans: 1, exp: "Gia đình gồm nhiều thế hệ (ông bà, bố mẹ và con cái) gọi là 'extended family' (gia đình đa thế hệ)." },
+  { id: 14, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "14. You _________ tidy up your bedroom. No one can clean it for you.", opts: ["don't have to", "shouldn't", "mustn’t", "must"], ans: 3, exp: "'Must' diễn tả sự bắt buộc xuất phát từ người nói (Không ai dọn giúp con đâu, con phải tự dọn phòng)." },
+  { id: 15, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "15. In the past, grandmothers _________ stay at home and do all the housework.", opts: ["had to", "have to", "must", "should"], ans: 0, exp: "Dấu hiệu 'In the past' diễn tả sự bắt buộc trong quá khứ -> dùng quá khứ của 'have to' là 'had to'." },
+  { id: 16, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "16. Having a balanced diet and ________ regularly are good ways to stay healthy.", opts: ["working out", "speaking out", "taking out", "hanging out"], ans: 0, exp: "Cụm động từ 'work out' nghĩa là tập thể dục, song song với 'Having a balanced diet'." },
+  { id: 17, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "17. Most people use ________ transport such as trams and electric buses in big cities.", opts: ["public", "private", "common", "particular"], ans: 0, exp: "'Public transport' nghĩa là phương tiện giao thông công cộng (tàu điện, xe buýt điện)." },
+  { id: 18, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "18. People are not worried about security in this area because ________ are installed everywhere.", opts: ["smart cities", "smart sensors", "smartphones", "smart cars"], ans: 1, exp: "'Smart sensors' (cảm biến thông minh) được lắp đặt khắp nơi để giám sát và đảm bảo an ninh." },
+  { id: 19, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "19. Some countries aim to replace old high-rise buildings with sustainable ________.", opts: ["mountains", "skyscrapers", "supermarkets", "houses"], ans: 1, exp: "'Skyscrapers' nghĩa là các tòa nhà chọc trời hiện đại, bền vững." },
+  { id: 20, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "20. One of the problems for many city ________ is the high cost of living.", opts: ["villagers", "employers", "leaders", "dwellers"], ans: 3, exp: "'City dwellers' nghĩa là cư dân thành phố." },
+  { id: 21, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "21. Cultural ________ are often different in each generation and make a gap between generations.", opts: ["jobs", "genders", "changes", "values"], ans: 3, exp: "'Cultural values' nghĩa là các giá trị văn hóa." },
+  { id: 22, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "22. In some green cities, we can’t see any ________ vehicles on the roads.", opts: ["private", "public", "common", "special"], ans: 0, exp: "'Private vehicles' nghĩa là phương tiện giao thông cá nhân." },
+  { id: 23, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "23. Smart technologies make people’s lives easier by reducing ________ chores.", opts: ["home", "house", "family", "household"], ans: 3, exp: "Cụm danh từ cố định 'household chores' nghĩa là công việc nhà." },
+  { id: 24, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "24. Traffic ________ are the city’s biggest problem, especially during rush hour.", opts: ["jams", "vehicles", "skyscrapers", "urban centers"], ans: 0, exp: "'Traffic jams' nghĩa là nạn ùn tắc giao thông." },
+  { id: 25, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "25. Building a good ________, basic systems such as transport, banks..., is important for the country's economy.", opts: ["urban center", "infrastructure", "office", "environment"], ans: 1, exp: "'Infrastructure' nghĩa là cơ sở hạ tầng (hệ thống giao thông, ngân hàng...)." },
+  { id: 26, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "26. ________ deforestation is an effective solution to climate change.", opts: ["Stopped", "To stop", "Stop", "Stopping"], ans: 3, exp: "Danh động từ (V-ing) 'Stopping' đứng đầu câu làm chủ ngữ." },
+  { id: 27, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "27. Most people are moving away from the ________ of large cities to the suburbs.", opts: ["urban center", "supermarket", "finance center", "city hall"], ans: 0, exp: "'Urban center' (trung tâm đô thị), đối lập với vùng ngoại ô 'suburbs'." },
+  { id: 28, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "28. These smart technologies will help ________ energy, reduce air pollution, and fight climate change.", opts: ["waste", "save", "use", "spend"], ans: 1, exp: "'Save energy' nghĩa là tiết kiệm năng lượng." },
+  { id: 29, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "29. Modern green infrastructure will be more ________ because most cities use renewable and clean energy.", opts: ["eco-chic", "eco-anxiety", "eco-friendly", "eco-warrior"], ans: 2, exp: "'Eco-friendly' nghĩa là thân thiện với môi trường." },
+  { id: 30, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "30. Cities in the future will have a lower carbon footprint and will be more ________.", opts: ["sustainable", "changeable", "adaptable", "favorite"], ans: 0, exp: "'Sustainable' nghĩa là bền vững." },
+  { id: 31, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "31. Mary is talking to Peter.<br>- Mary: “You did a really good job with your presentation today.”<br>- Peter: “________”", opts: ["Do you agree?", "I’m afraid I disagree with you.", "I'm sorry for what you said.", "I appreciate the compliment."], ans: 3, exp: "Đáp lại lời khen một cách lịch sự: 'I appreciate the compliment.' (Mình rất trân trọng lời khen của bạn)." },
+  { id: 32, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "32. You should try this soup. It ________ very delicious.", opts: ["is tasting", "tasted", "taste", "tastes"], ans: 3, exp: "Động từ nối chỉ cảm giác 'taste' không chia ở thì tiếp diễn, chủ ngữ 'It' số ít -> 'tastes'." },
+  { id: 33, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "33. My city was ranked as the most ________ city in the country because of its excellent facilities and clean air.", opts: ["live", "life", "living", "liveable"], ans: 3, exp: "Tính từ 'liveable' nghĩa là đáng sống ('most liveable city': thành phố đáng sống nhất)." },
+  { id: 34, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "34. Electric buses and trains will produce less greenhouse gas ________.", opts: ["emit", "emissions", "emitting", "emitted"], ans: 1, exp: "Cụm danh từ 'greenhouse gas emissions' nghĩa là khí thải nhà kính." },
+  { id: 35, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "35. My darling, you looked ________ in that dress.", opts: ["beauty", "beautify", "beautiful", "beautifully"], ans: 2, exp: "Động từ nối 'look' + tính từ -> 'looked beautiful'." },
+  { id: 36, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "36. If you want to become a member of the programme, you must be ________ for it.", opts: ["qualify", "quality", "qualified", "qualification"], ans: 2, exp: "Cấu trúc 'be qualified for' nghĩa là có đủ tiêu chuẩn, năng lực cho việc gì." },
+  { id: 37, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "37. Being a part of the programme was a(n) ________ experience for him.", opts: ["forget", "unforgettable", "forgettable", "forgetting"], ans: 1, exp: "'An unforgettable experience' nghĩa là một trải nghiệm khó quên." },
+  { id: 38, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "38. The aim of the meeting is to discuss ________ issues such as climate change and pollution.", opts: ["emerging", "successful", "current", "peaceful"], ans: 2, exp: "'Current issues' nghĩa là các vấn đề hiện tại/thời sự nóng hổi (như biến đổi khí hậu và ô nhiễm)." },
+  { id: 39, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "39. The best athletes will be chosen to ________ their countries at international sport events.", opts: ["perform", "represent", "present", "develop"], ans: 1, exp: "'Represent their countries' nghĩa là đại diện cho quốc gia của họ." },
+  { id: 40, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "40. Nowadays, many important events are ________ on social media so that people all over the world may watch them without having a television.", opts: ["transformed", "transported", "shown", "live-streamed"], ans: 3, exp: "'Live-streamed' nghĩa là được phát trực tiếp trên mạng xã hội." },
+  { id: 41, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "41. The ________ of the ASEAN community depends on young people and the next generation.", opts: ["develop", "development", "developing", "developed"], ans: 1, exp: "Sau mạo từ 'The' và trước giới từ 'of' cần danh từ -> 'development' (sự phát triển)." },
+  { id: 42, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "42. If you have ________, you can communicate with people and manage teamwork well.", opts: ["cultural exchange", "current issues", "gender equality", "leadership skills"], ans: 3, exp: "'Leadership skills' (kỹ năng lãnh đạo) giúp giao tiếp và quản lý làm việc nhóm tốt." },
+  { id: 43, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "43. Do you mind ________ me prepare documents for the workshop?", opts: ["help", "helping", "to help", "helped"], ans: 1, exp: "Cấu trúc 'Do you mind + V-ing?' -> 'helping'." },
+  { id: 44, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "44. My friends suggested ________ about Vietnamese traditional culture for our team project.", opts: ["presenting", "present", "to present", "presented"], ans: 0, exp: "Cấu trúc 'suggest + V-ing' -> 'presenting'." },
+  { id: 45, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "45. Taking part in fun games is the best way to ________ the ice, make friends and create bonds with people.", opts: ["break", "open", "melt", "join"], ans: 0, exp: "Thành ngữ 'break the ice' nghĩa là phá vỡ sự ngại ngùng ban đầu." },
+  { id: 46, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "46. Many activities such as parades, street parties and art ________ are celebrated on New Year’s Days.", opts: ["perform", "performer", "performances", "performing"], ans: 2, exp: "'Art performances' nghĩa là các màn trình diễn nghệ thuật." },
+  { id: 47, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "47. ________ is the increase in the earth's temperature because of certain gases in the atmosphere.", opts: ["Pollution", "Global warming", "Greenhouse effect", "Climate change"], ans: 1, exp: "'Global warming' là sự nóng lên toàn cầu (sự gia tăng nhiệt độ của Trái Đất do các khí trong khí quyển)." },
+  { id: 48, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "48. Burnt for energy, fossil ________ release large amounts of carbon dioxide into the atmosphere.", opts: ["wastes", "fuels", "trees", "materials"], ans: 1, exp: "'Fossil fuels' nghĩa là nhiên liệu hóa thạch." },
+  { id: 49, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "49. Renewable energy is clean, so it doesn’t ________ the environment.", opts: ["pollute", "pollutant", "pollution", "polluted"], ans: 0, exp: "Sau trợ động từ 'doesn't' dùng động từ nguyên thể -> 'pollute' (gây ô nhiễm)." },
+  { id: 50, part: "PART_1", sec: "I. Grammar & Vocabulary", inst: "Mark the letter A, B, C, or D to indicate the correct answer.", q: "50. Soot from open waste burning has a strong warming ________ on the earth.", opts: ["effect", "consequence", "change", "damage"], ans: 0, exp: "'Warming effect' nghĩa là tác động/hiệu ứng làm nóng." },
+
+  // PART II: READING COMPREHENSION (51 - 62)
+  { id: 51, part: "PART_2", sec: "II. Reading — Passage 1", passage: "P1", inst: "Read the advertisement and mark the letter A, B, C, or D to indicate the option that best fits blank (51).", q: "Question 51 (Blank 51):", opts: ["which", "whose", "whom", "who"], ans: 0, exp: "Mệnh đề quan hệ không xác định thay thế cho danh từ chỉ vật 'our Earth' sau dấu phẩy -> dùng 'which'." },
+  { id: 52, part: "PART_2", sec: "II. Reading — Passage 1", passage: "P1", inst: "Read the advertisement and mark the letter A, B, C, or D to indicate the option that best fits blank (52).", q: "Question 52 (Blank 52):", opts: ["which worked", "working", "have been worked", "was working"], ans: 1, exp: "Rút gọn mệnh đề quan hệ mang nghĩa chủ động: 'Climate scientists working tirelessly' (các nhà khoa học làm việc không mệt mỏi)." },
+  { id: 53, part: "PART_2", sec: "II. Reading — Passage 1", passage: "P1", inst: "Read the advertisement and mark the letter A, B, C, or D to indicate the option that best fits blank (53).", q: "Question 53 (Blank 53):", opts: ["determine", "determinable", "determinedly", "determination"], ans: 3, exp: "Sau giới từ 'with' cần một danh từ -> 'with determination' (với sự quyết tâm)." },
+  { id: 54, part: "PART_2", sec: "II. Reading — Passage 1", passage: "P1", inst: "Read the advertisement and mark the letter A, B, C, or D to indicate the option that best fits blank (54).", q: "Question 54 (Blank 54):", opts: ["holding up", "looking into", "putting off", "turning down"], ans: 2, exp: "Cụm động từ 'put off' nghĩa là trì hoãn (trì hoãn các quyết định khí hậu cực kỳ quan trọng)." },
+  { id: 55, part: "PART_2", sec: "II. Reading — Passage 1", passage: "P1", inst: "Read the advertisement and mark the letter A, B, C, or D to indicate the option that best fits blank (55).", q: "Question 55 (Blank 55):", opts: ["Many", "Most", "Some", "Few"], ans: 1, exp: "'Most of + danh từ không đếm được (pollution)' và động từ chia số ít 'comes' -> 'Most' (Hầu hết ô nhiễm độc hại)." },
+
+  { id: 56, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 56: Which of the following can be the best title for the passage?", opts: ["Vietnam’s Economic Growth and Environmental Initiatives in ASEAN", "The Importance of Environmental Conservation in Vietnam’s ASEAN Engagement", "Vietnam’s Active Engagement in ASEAN's Political and Security Forums", "Vietnam’s Active Role in Shaping ASEAN's Agenda and Promoting Cooperation"], ans: 3, exp: "Tiêu đề D bao quát toàn bộ nội dung bài đọc từ vai trò định hình chương trình nghị sự đến thúc đẩy hợp tác trên cả 3 trụ cột: kinh tế, chính trị - an ninh và môi trường." },
+  { id: 57, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 57: According to the passage, Vietnam ________.", opts: ["has recognized the importance of the environment but yet to take action", "recognized the importance of the environment and took only a few actions", "has yet to recognize the actual importance of the environment but taken several actions", "recognizes the importance of the environment and has taken many actions"], ans: 3, exp: "Đoạn 4 nêu rõ: 'The country recognizes the importance of protecting the environment and has made efforts to address climate change and environmental issues.'" },
+  { id: 58, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 58: The word \"Its” in paragraph 1 refers to ________.", opts: ["ASEAN’s", "regional cooperation's", "the Association's", "Vietnam’s"], ans: 3, exp: "'Its participation in ASEAN' nghĩa là Sự tham gia của Việt Nam vào ASEAN -> 'Its' thay thế cho 'Vietnam’s'." },
+  { id: 59, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 59: The word \"evident” in paragraph 2 is closest in meaning to ________.", opts: ["apparent", "sensible", "vague", "unnoticeable"], ans: 0, exp: "'Evident' = 'apparent' (rõ ràng, hiển nhiên)." },
+  { id: 60, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 60: The word \"favorable” in paragraph 2 is opposite in meaning to ________.", opts: ["discouraging", "adverse", "advantageous", "conspicuous"], ans: 1, exp: "'Favorable' (thuận lợi) trái nghĩa với 'adverse' (bất lợi, bất hảo)." },
+  { id: 61, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 61: Which of the following is NOT TRUE according to the passage?", opts: ["Vietnam actively participates in ASEAN-led initiatives and forums addressing political and security challenges.", "Vietnam’s engagement in ASEAN is primarily focused on economic development and integration.", "Vietnam recognizes the importance of protecting the environment and has made efforts to address climate change.", "Vietnam’s participation in ASEAN has had a negligible impact on regional cooperation and integration."], ans: 3, exp: "D nói sự tham gia của Việt Nam có tác động không đáng kể ('negligible impact'), trái ngược hoàn toàn với câu 'played a crucial role' ở đoạn 1." },
+  { id: 62, part: "PART_2", sec: "II. Reading — Passage 2", passage: "P2", inst: "Read the passage and mark the letter A, B, C, or D to indicate the correct answer.", q: "Question 62: It can be inferred from the passage that ________.", opts: ["Vietnam has not actively collaborated with other ASEAN countries in environmental conservation.", "Vietnam has experienced significant economic growth due to its participation in ASEAN.", "Vietnam's involvement in ASEAN has mainly focused on cultural exchanges.", "Vietnam has been a member of ASEAN for a relatively long period of time."], ans: 3, exp: "Suy luận từ quá trình đóng góp sâu rộng, toàn diện và bền bỉ của Việt Nam trên nhiều lĩnh vực kinh tế, chính trị - an ninh và bảo vệ môi trường trong ASEAN." },
+
+  // PART III.1: WRITING - ARRANGEMENT (63 - 72)
+  {
+    id: 63, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful text.",
+    q: "Question 63:",
+    utterances: [
+      "<strong>a.</strong> Also, you can also make new friends through this platform. When you connect with people from all over the world, it opens doors to learning about new cultures, values and traditions from different countries.",
+      "<strong>b.</strong> In addition to this, it is also a great source of information and news. It helps in staying updated with the latest happenings in the world and subscribing to popular fan pages to get the latest updates.",
+      "<strong>c.</strong> First of all, it allows you to get in touch with people from the other side of the world without spending a penny. It is also a great way to connect with old school friends and college friends.",
+      "<strong>d.</strong> Last but not least, You can get great opportunities for employment through social media too.",
+      "<strong>e.</strong> Facebook bring us numerous benefits."
+    ],
+    opts: ["e — a — c — b — d", "c — e — a — b — d", "c — a — b — d — e", "e — c — a — b — d"],
+    ans: 3,
+    exp: "Trình tự chuẩn: Câu chủ đề (e) → Lợi ích 1 'First of all' (c) → Lợi ích 2 'Also' (a) → Lợi ích 3 'In addition to this' (b) → Lợi ích cuối 'Last but not least' (d)."
+  },
+  {
+    id: 64, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful text.",
+    q: "Question 64:",
+    utterances: [
+      "<strong>a.</strong> However, other people agree that human beings cause global warming. They try to recycle things.",
+      "<strong>b.</strong> Some people think that it is normal for the Earth’s temperature to go up and down.",
+      "<strong>c.</strong> What is more, they also choose to walk or cycle so as to reduce carbon emissions.",
+      "<strong>d.</strong> The majority of people believe that they must combat climate change.",
+      "<strong>e.</strong> It is hotter and hotter nowadays."
+    ],
+    opts: ["e-d-c-b-a", "e-a-d-b-c", "e-b-a-c-d", "e-b-a-d-c"],
+    ans: 3,
+    exp: "Trình tự logic: Thực trạng nóng lên (e) → Quan điểm một số người (b) → Tuy nhiên người khác cho rằng do con người (a) → Đa số tin phải chống biến đổi khí hậu (d) → Hơn nữa họ đi bộ/đạp xe (c)."
+  },
+  {
+    id: 65, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful letter.",
+    q: "Question 65: <em>Dear Tuan,</em>",
+    utterances: [
+      "<strong>a.</strong> Although our city is still growing, we have apps that help people find parking when they visit.",
+      "<strong>b.</strong> My father, who works for the city, says Vietnam shares ideas with other ASEAN countries.",
+      "<strong>c.</strong> When you come next month, I will show you screens at bus stops that display bus times.",
+      "<strong>d.</strong> If you are interested, we can visit the center where they explain how smart cities help people.",
+      "<strong>e.</strong> I am writing about our smart city, which uses solar power for lights."
+    ],
+    opts: ["c-b-e-a-d", "b-a-e-c-d", "a-b-d-e-c", "e-a-c-b-d"],
+    ans: 3,
+    exp: "Mở đầu thư nêu mục đích (e) → Ứng dụng tìm chỗ đỗ xe (a) → Màn hình trạm xe buýt khi bạn tới thăm (c) → Hợp tác ASEAN (b) → Lời mời tham quan trung tâm ở cuối thư (d)."
+  },
+  {
+    id: 66, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful paragraph.",
+    q: "Question 66:",
+    utterances: [
+      "<strong>a.</strong> Our planet is changing because humans burn too much oil and coal, which puts harmful gases in the air.",
+      "<strong>b.</strong> When ice at the North Pole melts, it cannot freeze again easily, and animals like polar bears lose their homes.",
+      "<strong>c.</strong> Rainforests, which give us clean air, are being cut down, but they cannot grow back quickly if too many trees are gone.",
+      "<strong>d.</strong> Scientists worry that we are reaching points where we cannot fix the damage, although many people do not understand how serious this is.",
+      "<strong>e.</strong> If we use more clean energy and plant trees, we can help our planet, but we must act before it is too late."
+    ],
+    opts: ["d-a-b-c-e", "c-d-a-b-e", "b-c-d-a-e", "a-b-c-d-e"],
+    ans: 3,
+    exp: "Trình tự tự nhiên: Nguyên nhân Trái Đất biến đổi (a) → Hệ quả băng tan (b) → Phá rừng (c) → Cảnh báo khoa học (d) → Giải pháp hành động ngay (e)."
+  },
+  {
+    id: 67, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful paragraph.",
+    q: "Question 67:",
+    utterances: [
+      "<strong>a.</strong> We need to change how we live and work, because small actions like using less energy and planting trees can help, even though the problem is very big.",
+      "<strong>b.</strong> Animals and plants are moving to cooler places when their homes become too hot, but some species cannot move fast enough to survive.",
+      "<strong>c.</strong> Farmers face challenges because growing seasons are changing, and they must learn new ways to grow food when rain patterns are not the same as before.",
+      "<strong>d.</strong> Some people who live near oceans worry about rising water, which might force them to move to new homes in the future.",
+      "<strong>e.</strong> Our world is getting warmer, and we can see changes in weather that affect how we live every day."
+    ],
+    opts: ["e-b-c-d-a", "e-a-d-c-b", "e-d-c-b-a", "e-a-d-b-c"],
+    ans: 0,
+    exp: "Mở đoạn nêu hiện tượng ấm lên (e) → Ảnh hưởng tới động thực vật (b) → Ảnh hưởng tới nông dân (c) → Ảnh hưởng tới cư dân ven biển (d) → Kết đoạn kêu gọi hành động (a)."
+  },
+  {
+    id: 68, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful paragraph.",
+    q: "Question 68:",
+    utterances: [
+      "<strong>a.</strong> Also, Students can educate themselves on various topics using social media.",
+      "<strong>b.</strong> In addition to this, live lectures are now possible because of social media. You can attend a lecture happening in America while sitting in Viet Nam.",
+      "<strong>c.</strong> Firstly, The most important being a great device for education. All the information one requires is just a click away.",
+      "<strong>d.</strong> Last but not least, You can get great opportunities for employment through social media too.",
+      "<strong>e.</strong> When we look at the positive aspect of social media, we find numerous advantages."
+    ],
+    opts: ["e — a — c — b — d", "c — e — a — b — d", "c — a — b — d — e", "e — c — a — b — d"],
+    ans: 3,
+    exp: "Câu chủ đề (e) → Luận điểm 1 'Firstly' (c) → Bổ sung 'Also' (a) → Mở rộng 'In addition to this' (b) → Kết luận 'Last but not least' (d)."
+  },
+  {
+    id: 69, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful essay.",
+    q: "Question 69:",
+    utterances: [
+      "<strong>a.</strong> Firstly, volunteering is often associated with physical activities and outdoor events, promoting a healthier lifestyle. In addition, volunteering can increase cultural awareness.",
+      "<strong>b.</strong> So, what are the pros and cons of doing volunteer work when you are at school age?",
+      "<strong>c.</strong> On the other hand, if a teenager is dealing with physical or mental health issues, taking on additional responsibilities through volunteer work may not be advisable.",
+      "<strong>d.</strong> Joining a volunteer program: should or should not?",
+      "<strong>e.</strong> In conclusion, the decision to engage in volunteer work should be based on the individual teenager's circumstances, interests, and personal well-being.",
+      "<strong>f.</strong> Nowadays, many students participate in volunteer programs in the local community."
+    ],
+    opts: ["d – f – b – a – c – e", "b – d – c – a – e - f", "a – b – c – d – f - e", "e – f- b – a – c – d"],
+    ans: 0,
+    exp: "Tiêu đề (d) → Thực trạng học sinh tham gia tình nguyện (f) → Câu hỏi dẫn dắt (b) → Mặt lợi 'Firstly' (a) → Mặt hại 'On the other hand' (c) → Kết luận 'In conclusion' (e)."
+  },
+  {
+    id: 70, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful letter.",
+    q: "Question 70: <em>Dear Professor Chen, ... Your student, LK</em>",
+    utterances: [
+      "<strong>a.</strong> If we want to help these animals, we must tell people about this problem, and I wonder if you could visit our school to teach us more.",
+      "<strong>b.</strong> When temperatures get warmer, many animals cannot find the food they need to survive in their homes.",
+      "<strong>c.</strong> I am writing because I learnt about animals that are disappearing from our planet, which makes me very sad.",
+      "<strong>d.</strong> The zookeeper told us that some animals will die if we do not help them, which is why I want to learn more about saving them.",
+      "<strong>e.</strong> My class visited the zoo yesterday, and we saw pictures of polar bears who are losing their ice homes because the Earth is getting hotter."
+    ],
+    opts: ["e-c-d-b-a", "b-a-c-e-d", "c-b-e-d-a", "d-b-e-c-a"],
+    ans: 2,
+    exp: "Lý do viết thư (c) → Nguyên nhân nhiệt độ tăng (b) → Chuyến thăm sở thú hôm qua (e) → Lời kể của người trông thú (d) → Lời mời giáo sư tới trường ở cuối thư (a)."
+  },
+  {
+    id: 71, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful paragraph.",
+    q: "Question 71:",
+    utterances: [
+      "<strong>a.</strong> Sometimes the Earth was very hot, and dinosaurs lived when the world was warmer, but they could not survive when a big rock from space hit our planet.",
+      "<strong>b.</strong> If we learn about how the climate changed before humans existed, we can better understand why today's climate change is different and dangerous, because it is happening much faster than before.",
+      "<strong>c.</strong> Our Earth is very old, and it has seen many changes in temperature through its long history.",
+      "<strong>d.</strong> Long ago, there were times when ice covered much of our planet, which we call ice ages, and animals like woolly mammoths lived during these cold times.",
+      "<strong>e.</strong> Scientists study old rocks and ice, which tell stories about Earth's past climate, and this helps them understand how our planet changes."
+    ],
+    opts: ["c-d-e-a-b", "d-a-e-c-b", "c-d-a-e-b", "e-c-a-d-b"],
+    ans: 2,
+    exp: "Giới thiệu lịch sử Trái Đất (c) → Kỷ băng hà (d) → Thời kỳ ấm áp của khủng long (a) → Cách nhà khoa học nghiên cứu đá/băng (e) → Bài học rút ra cho hiện tại (b)."
+  },
+  {
+    id: 72, part: "PART_3", sec: "III.1. Writing — Arrangement",
+    inst: "Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful paragraph.",
+    q: "Question 72:",
+    utterances: [
+      "<strong>a.</strong> If we learn to use technology in good ways, we can make our neighborhoods friendlier places, because digital tools can help people from different backgrounds feel like they belong together.",
+      "<strong>b.</strong> Smart benches and bus stops can charge our phones or tell us when the next bus will come, and these small things make our cities feel more welcoming.",
+      "<strong>c.</strong> Many cities now have free internet in parks and libraries, which helps people who do not have computers at home to learn and talk with others.",
+      "<strong>d.</strong> When we use apps to find restaurants or make friends, we become digital citizens, and this changes how we feel about living in our towns.",
+      "<strong>e.</strong> Our cities are changing because computers and phones help us connect with people and places in new ways."
+    ],
+    opts: ["e-c-a-d-b", "e-b-d-c-a", "e-a-d-b-c", "e-d-c-b-a"],
+    ans: 1,
+    exp: "Câu chủ đề thành phố thay đổi nhờ công nghệ (e) → Ghế thông minh & trạm xe buýt (b) → Ứng dụng tạo nên công dân số (d) → Internet miễn phí ở công viên/thư viện (c) → Kết đoạn về cách sử dụng công nghệ tích cực (a)."
+  }
+];
+
+// 3. SAMPLE ANSWERS FOR WRITING TASKS
+const WRITING_SAMPLES = [
+  {
+    title: "Task 1: Advantages and Disadvantages of Living in a Smart City (Sample 136 words)",
+    en: "Smart cities are built with modern technologies to improve the quality of urban life, bringing both benefits and challenges to residents. Let’s start with the advantages. Smart technologies make people’s daily lives much easier by reducing household chores and providing efficient public transport. Moreover, eco-friendly infrastructure and renewable energy help save power, reduce air pollution, and create a cleaner, more sustainable living environment. What about the disadvantages? Living in a smart city often involves a high cost of living, which can be a financial burden for many dwellers. Additionally, relying heavily on digital systems and smart sensors raises serious concerns about personal privacy and cybersecurity risks. In conclusion, although smart cities offer great convenience and green living, governments and citizens must address cost and privacy issues to build a truly liveable future.",
+    vi: "Các thành phố thông minh được xây dựng với công nghệ hiện đại nhằm nâng cao chất lượng cuộc sống đô thị, mang lại cả lợi ích lẫn thách thức cho cư dân. Hãy bắt đầu với những mặt tích cực. Công nghệ thông minh giúp cuộc sống hằng ngày của người dân dễ dàng hơn nhiều nhờ giảm bớt việc nhà và cung cấp giao thông công cộng hiệu quả. Hơn nữa, cơ sở hạ tầng thân thiện với môi trường và năng lượng tái tạo giúp tiết kiệm điện, giảm ô nhiễm không khí và tạo ra môi trường sống sạch hơn, bền vững hơn. Còn những bất lợi thì sao? Sống ở thành phố thông minh thường đi kèm với chi phí sinh hoạt cao, điều này có thể là gánh nặng tài chính cho nhiều cư dân. Ngoài ra, việc phụ thuộc nhiều vào hệ thống số và cảm biến thông minh làm dấy lên lo ngại về quyền riêng tư cá nhân và rủi ro an ninh mạng. Tóm lại, dù thành phố thông minh mang lại sự tiện nghi và lối sống xanh, chính quyền và người dân cần giải quyết vấn đề chi phí và bảo mật để xây dựng tương lai thực sự đáng sống."
+  },
+  {
+    title: "Task 2: Proposal for Organising an ASEAN Festival at School (Sample 142 words)",
+    en: "Title: Organising An ASEAN Day at School\nTo: The School Youth Union Board\nPrepared by: Class 11A Students\n\nIntroduction:\nWe would like to propose organising \"An ASEAN Day\" at the School Hall on the last Sunday of June. This one-day event is designed for all students in our school.\n\nDetails of the Event:\nBefore the festival, students will prepare posters introducing an ASEAN country for an exhibition and practise traditional dances or songs from ASEAN nations. On the event day, there will be an ASEAN exhibition in the morning, followed by traditional music and dance performances in the afternoon.\n\nGoals and Benefits:\nThe festival aims to help students learn more about ASEAN countries and offer a variety of exciting extracurricular activities. Through this event, students will develop strong teamwork skills and gain deeper cultural knowledge about the ASEAN community.",
+    vi: "Tiêu đề: Tổ chức Ngày hội ASEAN tại trường\nKính gửi: Ban Chấp hành Đoàn trường\nNgười đề xuất: Học sinh lớp 11A\n\nGiới thiệu:\nChúng em xin đề xuất tổ chức chương trình \"Ngày hội ASEAN\" tại Hội trường nhà trường vào ngày Chủ nhật cuối cùng của tháng Sáu. Sự kiện kéo dài một ngày này dành cho toàn thể học sinh trong trường.\n\nChi tiết sự kiện:\nTrước ngày hội, học sinh sẽ chuẩn bị áp phích giới thiệu về một quốc gia ASEAN để trưng bày triển lãm và tập luyện các điệu múa hoặc bài hát truyền thống của các nước ASEAN. Vào ngày diễn ra sự kiện, buổi sáng sẽ tổ chức triển lãm ASEAN, tiếp theo là các tiết mục biểu diễn âm nhạc và múa truyền thống.\n\nMục tiêu và Lợi ích:\nNgày hội nhằm giúp học sinh tìm hiểu thêm về các quốc gia ASEAN và mang đến nhiều hoạt động ngoại khóa bổ ích. Qua sự kiện này, học sinh sẽ phát triển kỹ năng làm việc nhóm và tích lũy thêm kiến thức văn hóa về cộng đồng ASEAN."
+  }
+];
+
+// 4. WEB AUDIO API SOUND ENGINE
+let soundEnabled = true;
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    if (type === "click") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(320, now + 0.06);
+      g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.06);
+    } else if (type === "correct") {
+      [587.33, 880].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, now + i * 0.08);
+        g.gain.setValueAtTime(0.15, now + i * 0.08); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.24);
+      });
+    } else if (type === "wrong") {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(175, now); o.frequency.linearRampToValueAtTime(125, now + 0.2);
+      g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.2);
+    } else if (type === "fanfare") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, now + i * 0.12);
+        g.gain.setValueAtTime(0.18, now + i * 0.12); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.35);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("sound-ico").textContent = soundEnabled ? "🔊" : "🔇";
+  document.getElementById("sound-txt").textContent = soundEnabled ? "Âm thanh: Bật" : "Âm thanh: Tắt";
+  if (soundEnabled) playSound("click");
+}
+
+// 5. CONFETTI & TOAST
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#0ea5e9"];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: 7 + Math.random() * 6,
+    h: 9 + Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: 2.5 + Math.random() * 3.2,
+    vx: -1.2 + Math.random() * 2.4,
+    rot: Math.random() * 360,
+    vrot: -4 + Math.random() * 8
+  }));
+  let frame = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy; p.x += p.vx; p.rot += p.vrot;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if (++frame < 170) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  step();
+}
+
+function showToast(msg, type = "info") {
+  const c = document.getElementById("toast-container");
+  const d = document.createElement("div");
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(() => d.remove(), 3200);
+}
+
+// 6. APP STATE & SESSION LOGIC
+let state = {
+  studentName: "",
+  studentClass: "",
+  mode: "",
+  modeLabel: "",
+  instantFeedback: true,
+  questions: [],
+  includeWriting: true,
+  currentStep: 0, // 0..questions.length-1 for MCQs, questions.length for Writing
+  answers: {},
+  flagged: {},
+  writing1: "",
+  writing2: "",
+  secondsElapsed: 0,
+  timeLimit: 0,
+  timerId: null,
+  lastWrong: []
+};
+
+function syncClassInput() {
+  const sel = document.getElementById("sel-student-class").value;
+  const inp = document.getElementById("inp-student-class");
+  if (sel === "OTHER") { inp.value = ""; inp.focus(); }
+  else inp.value = sel;
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startSession(mode, customQs = null) {
+  const name = document.getElementById("inp-student-name").value.trim();
+  const cls = document.getElementById("inp-student-class").value.trim();
+  if (!name) {
+    showToast("Vui lòng nhập Họ và tên học sinh!", "error");
+    document.getElementById("inp-student-name").focus();
+    return;
+  }
+  if (!cls) {
+    showToast("Vui lòng chọn hoặc nhập Lớp của bạn!", "error");
+    document.getElementById("inp-student-class").focus();
+    return;
+  }
+
+  playSound("click");
+  state.studentName = name;
+  state.studentClass = cls;
+  state.mode = mode;
+  state.answers = {};
+  state.flagged = {};
+  state.writing1 = "";
+  state.writing2 = "";
+  state.currentStep = 0;
+  state.secondsElapsed = 0;
+  state.timeLimit = 0;
+
+  const wantInstant = document.getElementById("chk-instant").checked;
+
+  if (customQs) {
+    state.questions = customQs;
+    state.includeWriting = false;
+    state.modeLabel = "Luyện lại các câu làm sai";
+    state.instantFeedback = true;
+  } else if (mode === "MOCK_EXAM") {
+    state.questions = [...QUESTION_BANK];
+    state.includeWriting = true;
+    state.modeLabel = "Thi thử Toàn diện (72 câu + 2 bài viết • 60 phút)";
+    state.instantFeedback = false;
+    state.timeLimit = 60 * 60;
+  } else if (mode === "PRACTICE_ALL") {
+    state.questions = [...QUESTION_BANK];
+    state.includeWriting = true;
+    state.modeLabel = "Luyện tập Toàn bộ Đề cương (72 câu + 2 bài viết)";
+    state.instantFeedback = wantInstant;
+  } else if (mode === "PART_1") {
+    state.questions = QUESTION_BANK.filter(q => q.part === "PART_1");
+    state.includeWriting = false;
+    state.modeLabel = "Phần I: Grammar & Vocabulary (50 câu)";
+    state.instantFeedback = wantInstant;
+  } else if (mode === "PART_2") {
+    state.questions = QUESTION_BANK.filter(q => q.part === "PART_2");
+    state.includeWriting = false;
+    state.modeLabel = "Phần II: Reading Comprehension (12 câu)";
+    state.instantFeedback = wantInstant;
+  } else if (mode === "PART_3") {
+    state.questions = QUESTION_BANK.filter(q => q.part === "PART_3");
+    state.includeWriting = false;
+    state.modeLabel = "Phần III.1: Writing — Arrangement (10 câu)";
+    state.instantFeedback = wantInstant;
+  } else if (mode === "PART_4") {
+    state.questions = [];
+    state.includeWriting = true;
+    state.modeLabel = "Phần III.2: Writing — Paragraph & Proposal (2 bài viết)";
+    state.instantFeedback = wantInstant;
+  }
+
+  document.getElementById("hdr-student-badge").style.display = "inline-flex";
+  document.getElementById("hdr-student-text").textContent = `${state.studentName} • ${state.studentClass}`;
+  document.getElementById("hdr-timer-badge").style.display = "inline-flex";
+  document.getElementById("hud-name-class").textContent = `${state.studentName} — Lớp ${state.studentClass}`;
+  document.getElementById("hud-mode-label").textContent = state.modeLabel;
+  document.getElementById("hud-total").textContent = state.questions.length;
+
+  document.getElementById("txt-write-1").value = "";
+  document.getElementById("txt-write-2").value = "";
+  onWriteInput(1);
+  onWriteInput(2);
+
+  document.getElementById("btn-go-writing").style.display = state.includeWriting ? "inline-flex" : "none";
+  document.getElementById("pal-btn-writing").style.display = state.includeWriting ? "block" : "none";
+
+  startClock();
+  renderPalette();
+  renderStep();
+  showScreen("screen-quiz");
+}
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startClock() {
+  clearInterval(state.timerId);
+  const chip = document.getElementById("hdr-timer-badge");
+  const txt = document.getElementById("hdr-timer-text");
+  chip.classList.remove("urgent");
+
+  const tick = () => {
+    if (state.timeLimit > 0) {
+      const rem = Math.max(0, state.timeLimit - state.secondsElapsed);
+      txt.textContent = fmtTime(rem);
+      if (rem <= 300) chip.classList.add("urgent");
+      if (rem === 0) {
+        clearInterval(state.timerId);
+        showToast("Đã hết 60 phút! Hệ thống tự động nộp bài.", "warning");
+        finalizeSubmit();
+      }
+    } else {
+      txt.textContent = fmtTime(state.secondsElapsed);
+    }
+  };
+  tick();
+  state.timerId = setInterval(() => {
+    state.secondsElapsed++;
+    tick();
+  }, 1000);
+}
+
+// 7. RENDERING QUESTION & PALETTE
+let passageCollapsed = false;
+function togglePassage() {
+  passageCollapsed = !passageCollapsed;
+  document.getElementById("passage-body").style.display = passageCollapsed ? "none" : "block";
+  document.getElementById("btn-collapse-passage").textContent = passageCollapsed ? "Mở rộng bài đọc" : "Thu gọn bài đọc";
+}
+
+function renderStep() {
+  const totalQ = state.questions.length;
+  const mcqArea = document.getElementById("mcq-area");
+  const writingArea = document.getElementById("writing-area");
+  const passagePanel = document.getElementById("passage-panel");
+  const flagBtn = document.getElementById("btn-flag-q");
+
+  if (state.currentStep >= totalQ && state.includeWriting) {
+    mcqArea.style.display = "none";
+    passagePanel.style.display = "none";
+    writingArea.style.display = "block";
+    flagBtn.style.display = "none";
+    document.getElementById("q-num-pill").textContent = "Phần Viết (2 bài)";
+    document.getElementById("q-sec-pill").textContent = "III.2. Paragraph & Proposal";
+    document.getElementById("btn-prev").disabled = totalQ === 0;
+    document.getElementById("btn-next").disabled = true;
+    updateHudStats();
+    renderPalette();
+    return;
+  }
+
+  mcqArea.style.display = "block";
+  writingArea.style.display = "none";
+  flagBtn.style.display = "inline-flex";
+
+  const q = state.questions[state.currentStep];
+  document.getElementById("q-num-pill").textContent = `Câu ${q.id} (${state.currentStep + 1}/${totalQ})`;
+  document.getElementById("q-sec-pill").textContent = q.sec;
+
+  const isFlag = !!state.flagged[q.id];
+  document.getElementById("flag-txt").textContent = isFlag ? "Đã đánh dấu" : "Đánh dấu xem lại";
+
+  if (q.passage && PASSAGES[q.passage]) {
+    passagePanel.style.display = "block";
+    document.getElementById("passage-title-badge").textContent = PASSAGES[q.passage].title;
+    document.getElementById("passage-body").innerHTML = PASSAGES[q.passage].html;
+  } else {
+    passagePanel.style.display = "none";
+  }
+
+  document.getElementById("q-inst-text").textContent = q.inst;
+  document.getElementById("q-prompt-text").innerHTML = q.q;
+
+  const uttBox = document.getElementById("q-utterances-box");
+  if (q.utterances && q.utterances.length) {
+    uttBox.style.display = "flex";
+    uttBox.innerHTML = q.utterances.map(line => `<div class="utterance-line">${line}</div>`).join("");
+  } else {
+    uttBox.style.display = "none";
+  }
+
+  const stack = document.getElementById("q-options-stack");
+  stack.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const userChoice = state.answers[q.id];
+  const reveal = state.instantFeedback && userChoice !== undefined;
+
+  q.opts.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-card";
+    if (reveal) {
+      if (idx === q.ans) btn.classList.add("correct");
+      else if (idx === userChoice) btn.classList.add("wrong");
+    } else if (userChoice === idx) {
+      btn.classList.add("selected");
+    }
+    btn.innerHTML = `<span class="opt-circle">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(q, idx);
+    stack.appendChild(btn);
+  });
+
+  const expBox = document.getElementById("q-instant-box");
+  if (reveal) {
+    const ok = userChoice === q.ans;
+    expBox.style.display = "block";
+    expBox.style.background = ok ? "var(--emerald-soft)" : "var(--rose-soft)";
+    expBox.style.borderColor = ok ? "#a7f3d0" : "#fecaca";
+    expBox.style.color = ok ? "#064e3b" : "#7f1d1d";
+    expBox.innerHTML = `<strong>${ok ? "🎉 Chính xác!" : `❌ Chưa chính xác! Đáp án đúng là ${letters[q.ans]}.`}</strong><br>💡 <strong>Giải thích:</strong> ${q.exp}`;
+  } else {
+    expBox.style.display = "none";
+  }
+
+  document.getElementById("btn-prev").disabled = state.currentStep === 0;
+  const maxIdx = state.includeWriting ? totalQ : totalQ - 1;
+  document.getElementById("btn-next").disabled = state.currentStep >= maxIdx;
+
+  updateHudStats();
+  renderPalette();
+}
+
+function selectAnswer(q, idx) {
+  state.answers[q.id] = idx;
+  if (state.instantFeedback) playSound(idx === q.ans ? "correct" : "wrong");
+  else playSound("click");
+  renderStep();
+}
+
+function toggleFlag() {
+  const q = state.questions[state.currentStep];
+  if (!q) return;
+  playSound("click");
+  if (state.flagged[q.id]) delete state.flagged[q.id];
+  else state.flagged[q.id] = true;
+  renderStep();
+}
+
+function moveStep(delta) {
+  const maxIdx = state.includeWriting ? state.questions.length : state.questions.length - 1;
+  const target = state.currentStep + delta;
+  if (target >= 0 && target <= maxIdx) {
+    playSound("click");
+    state.currentStep = target;
+    renderStep();
+  }
+}
+
+function goToWriting() {
+  if (!state.includeWriting) return;
+  playSound("click");
+  state.currentStep = state.questions.length;
+  renderStep();
+}
+
+function updateHudStats() {
+  const done = Object.keys(state.answers).length;
+  const total = state.questions.length;
+  document.getElementById("hud-done").textContent = done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 100;
+  document.getElementById("palette-pct").textContent = `${pct}%`;
+}
+
+function renderPalette() {
+  const grid = document.getElementById("palette-grid");
+  grid.innerHTML = "";
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement("button");
+    b.className = "pal-cell";
+    if (state.flagged[q.id]) b.classList.add("flagged");
+    else if (state.answers[q.id] !== undefined) b.classList.add("answered");
+    if (state.currentStep === idx) b.classList.add("active");
+    b.textContent = q.id;
+    b.onclick = () => {
+      playSound("click");
+      state.currentStep = idx;
+      renderStep();
+    };
+    grid.appendChild(b);
+  });
+  const wBtn = document.getElementById("pal-btn-writing");
+  if (wBtn) {
+    wBtn.style.borderColor = state.currentStep === state.questions.length ? "var(--primary)" : "var(--slate-200)";
+    wBtn.style.background = state.currentStep === state.questions.length ? "var(--primary-soft)" : "#fff";
+  }
+}
+
+// 8. WRITING HELPERS
+function countWords(str) {
+  const t = String(str || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function onWriteInput(num) {
+  const val = document.getElementById(`txt-write-${num}`).value;
+  if (num === 1) state.writing1 = val;
+  else state.writing2 = val;
+  const words = countWords(val);
+  const badge = document.getElementById(`wc-badge-${num}`);
+  badge.textContent = `Số từ: ${words} / 120–150 từ`;
+  badge.className = (words >= 120 && words <= 155) ? "wc-badge-ok" : "wc-badge-warn";
+}
+
+function insertWritingTemplate(num) {
+  playSound("click");
+  const el = document.getElementById(`txt-write-${num}`);
+  if (num === 1) {
+    el.value = "Smart cities are built with modern technologies to improve urban life.\nLet’s start with the advantages. \nWhat about the disadvantages? \nIn conclusion, ";
+  } else {
+    el.value = `Title: Organising An ASEAN Day at School\nTo: The School Youth Union Board\nPrepared by: ${state.studentName} (${state.studentClass})\n\nIntroduction:\nWe would like to propose organising An ASEAN Day at the School Hall on the last Sunday of June...\n\nDetails of the Event:\n...\n\nGoals and Benefits:\n...`;
+  }
+  onWriteInput(num);
+  el.focus();
+}
+
+// 9. SUBMIT, GRADING & GOOGLE SHEET SYNC
+function confirmSubmit() {
+  playSound("click");
+  const total = state.questions.length;
+  const done = Object.keys(state.answers).length;
+  const rem = total - done;
+
+  document.getElementById("cmodal-title").textContent = "Xác nhận nộp bài?";
+  document.getElementById("cmodal-desc").textContent = rem > 0
+    ? `Bạn đã làm ${done}/${total} câu trắc nghiệm (còn ${rem} câu chưa chọn đáp án). Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+    : `Bạn đã hoàn thành toàn bộ ${total}/${total} câu trắc nghiệm! Nhấn "Đồng ý nộp bài" để xem điểm, lời giải chi tiết và tự động lưu vào Google Sheet.`;
+  const okBtn = document.getElementById("cmodal-ok-btn");
+  okBtn.textContent = "Đồng ý nộp bài";
+  okBtn.onclick = () => { closeConfirmModal(); finalizeSubmit(); };
+  document.getElementById("confirm-modal").classList.add("open");
+}
+
+function confirmExit() {
+  playSound("click");
+  document.getElementById("cmodal-title").textContent = "Thoát bài làm hiện tại?";
+  document.getElementById("cmodal-desc").textContent = "Tiến trình làm bài hiện tại sẽ không được lưu nếu bạn quay về trang chủ.";
+  const okBtn = document.getElementById("cmodal-ok-btn");
+  okBtn.textContent = "Thoát về trang chủ";
+  okBtn.onclick = () => { closeConfirmModal(); clearInterval(state.timerId); backToHome(); };
+  document.getElementById("confirm-modal").classList.add("open");
+}
+
+function closeConfirmModal() {
+  document.getElementById("confirm-modal").classList.remove("open");
+}
+
+function finalizeSubmit() {
+  clearInterval(state.timerId);
+  const total = state.questions.length;
+  let correct = 0;
+  const wrongQs = [];
+  const wrongIds = [];
+  const letters = ["A", "B", "C", "D"];
+
+  window.reviewRecords = state.questions.map((q, idx) => {
+    const uAns = state.answers[q.id];
+    const isOk = uAns === q.ans;
+    if (isOk) correct++;
+    else {
+      wrongQs.push(q);
+      wrongIds.push(uAns === undefined ? `Q${q.id}(trống)` : `Q${q.id}`);
+    }
+    return {
+      idx: idx + 1,
+      q,
+      isOk,
+      userText: uAns !== undefined ? `${letters[uAns]}. ${q.opts[uAns]}` : "(Chưa trả lời)",
+      rightText: `${letters[q.ans]}. ${q.opts[q.ans]}`
+    };
+  });
+
+  state.lastWrong = wrongQs;
+  const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : "10.00";
+  const timeStr = fmtTime(state.secondsElapsed);
+
+  document.getElementById("res-student-heading").textContent = `${state.studentName} — Lớp ${state.studentClass}`;
+  document.getElementById("res-mode-sub").textContent = state.modeLabel;
+  document.getElementById("res-score-val").textContent = score10;
+  document.getElementById("res-correct-val").textContent = `${correct}/${total}`;
+  document.getElementById("res-wrong-val").textContent = `${total - correct}`;
+  document.getElementById("res-time-val").textContent = timeStr;
+
+  const banner = document.getElementById("res-banner-msg");
+  const numScore = parseFloat(score10);
+  if (numScore >= 8.0) {
+    banner.style.background = "var(--emerald-soft)"; banner.style.color = "#064e3b";
+    banner.textContent = "🏆 XUẤT SẮC! Bạn đã nắm rất vững kiến thức ôn tập cuối học kỳ I. Tiếp tục phát huy nhé!";
+    playSound("fanfare"); launchConfetti();
+  } else if (numScore >= 6.0) {
+    banner.style.background = "var(--primary-soft)"; banner.style.color = "#1e1b4b";
+    banner.textContent = "👏 KHÁ TỐT! Hãy xem kỹ phần giải thích các câu sai bên dưới để chinh phục điểm 9–10 nhé!";
+    playSound("correct");
+  } else {
+    banner.style.background = "var(--amber-soft)"; banner.style.color = "#78350f";
+    banner.textContent = "💪 CỐ GẮNG LÊN! Đọc kỹ lời giải chi tiết từng câu bên dưới và bấm luyện lại để ghi nhớ nhé!";
+    playSound("click");
+  }
+
+  const retryBtn = document.getElementById("btn-retry-wrong");
+  if (wrongQs.length > 0) {
+    retryBtn.style.display = "inline-flex";
+    retryBtn.textContent = `🎯 Luyện lại ${wrongQs.length} câu làm sai`;
+  } else {
+    retryBtn.style.display = "none";
+  }
+
+  renderReview("ALL");
+  showScreen("screen-result");
+
+  const payload = {
+    timestamp: new Date().toLocaleString("vi-VN"),
+    name: state.studentName,
+    className: state.studentClass,
+    mode: state.modeLabel,
+    correctCount: `${correct}/${total}`,
+    score10: score10,
+    timeTaken: timeStr,
+    w1Words: countWords(state.writing1),
+    w2Words: countWords(state.writing2),
+    wrongList: wrongIds.join(", ") || "Không có"
+  };
+
+  saveLocalRecord(payload);
+  syncGoogleSheet(payload);
+}
+
+function renderReview(filter) {
+  ["ALL", "WRONG", "CORRECT", "WRITING"].forEach(f => {
+    const b = document.getElementById(`rev-flt-${f.toLowerCase()}`);
+    if (b) b.className = f === filter ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+  });
+
+  const box = document.getElementById("review-container");
+  box.innerHTML = "";
+
+  if (filter !== "WRITING") {
+    (window.reviewRecords || []).forEach(item => {
+      if (filter === "WRONG" && item.isOk) return;
+      if (filter === "CORRECT" && !item.isOk) return;
+
+      const card = document.createElement("div");
+      card.className = `review-card ${item.isOk ? "ok" : "bad"}`;
+      card.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+          <span style="padding:3px 10px; border-radius:8px; font-size:12px; font-weight:800; background:${item.isOk ? "var(--emerald)" : "var(--rose)"}; color:#fff;">
+            Câu ${item.q.id} • ${item.isOk ? "Đúng ✓" : "Sai ✕"}
+          </span>
+          <span style="font-size:12px; font-weight:700; color:var(--slate-500);">${item.q.sec}</span>
+        </div>
+        <div style="font-size:15px; font-weight:700; color:var(--slate-900); margin-bottom:10px;">${item.q.q}</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; font-size:13.5px; margin-bottom:10px;">
+          <div style="padding:9px 12px; border-radius:11px; background:#fff; border:1px solid var(--slate-200);">
+            <span style="color:var(--slate-500);">Bạn chọn: </span>
+            <strong style="color:${item.isOk ? "var(--emerald-dark)" : "var(--rose)"};">${item.userText}</strong>
+          </div>
+          <div style="padding:9px 12px; border-radius:11px; background:#fff; border:1px solid #a7f3d0;">
+            <span style="color:var(--slate-500);">Đáp án đúng: </span>
+            <strong style="color:var(--emerald-dark);">${item.rightText}</strong>
+          </div>
+        </div>
+        <div style="padding:10px 14px; border-radius:11px; background:var(--primary-soft); color:#1e1b4b; font-size:13.5px;">
+          <strong>💡 Giải thích:</strong> ${item.q.exp}
+        </div>
+      `;
+      box.appendChild(card);
+    });
+  }
+
+  if ((filter === "ALL" || filter === "WRITING") && state.includeWriting) {
+    WRITING_SAMPLES.forEach((s, idx) => {
+      const userEssay = idx === 0 ? state.writing1 : state.writing2;
+      const wCount = countWords(userEssay);
+      const card = document.createElement("div");
+      card.className = "review-card";
+      card.style.borderColor = "#bae6fd";
+      card.style.background = "rgba(240, 249, 255, 0.45)";
+      card.innerHTML = `
+        <div style="font-size:12px; font-weight:800; color:var(--sky); margin-bottom:4px;">III.2. WRITING SAMPLE & TRANSLATION</div>
+        <div style="font-size:16px; font-weight:800; color:var(--slate-900); margin-bottom:10px;">${s.title}</div>
+        <div style="background:#fff; border:1px solid var(--slate-200); border-radius:12px; padding:12px; margin-bottom:10px;">
+          <div style="font-size:12.5px; font-weight:700; color:var(--slate-500); margin-bottom:4px;">Bài làm của bạn (${wCount} từ):</div>
+          <div style="font-size:14px; white-space:pre-line; color:${userEssay.trim() ? "var(--slate-900)" : "var(--slate-400)"};">
+            ${userEssay.trim() || "(Học sinh chưa nhập nội dung cho phần viết này)"}
+          </div>
+        </div>
+        <div style="background:#fff; border:1px solid #c7d2fe; border-radius:12px; padding:14px; font-size:14px;">
+          <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">📝 Bài mẫu tiếng Anh chuẩn đề cương:</div>
+          <div style="white-space:pre-line; margin-bottom:12px; color:var(--slate-800);">${s.en}</div>
+          <div style="font-weight:800; color:var(--emerald-dark); margin-bottom:4px;">🇻🇳 Dịch nghĩa tham khảo:</div>
+          <div style="white-space:pre-line; color:var(--slate-700);">${s.vi}</div>
+        </div>
+      `;
+      box.appendChild(card);
+    });
+  }
+
+  if (!box.innerHTML.trim()) {
+    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--slate-500);">Không có câu hỏi nào trong mục lọc này.</div>`;
+  }
+}
+
+function retryWrongOnly() {
+  if (state.lastWrong.length) startSession("RETRY_WRONG", state.lastWrong);
+}
+
+function backToHome() {
+  playSound("click");
+  clearInterval(state.timerId);
+  document.getElementById("hdr-student-badge").style.display = "none";
+  document.getElementById("hdr-timer-badge").style.display = "none";
+  showScreen("screen-welcome");
+}
+
+// 10. GOOGLE SHEET SYNC & TEACHER ADMIN
+const KEY_GSHEET = "hb_eng11_endterm1_gsheet";
+const KEY_HIST = "hb_eng11_endterm1_history";
+
+function refreshGSheetIndicator() {
+  const url = localStorage.getItem(KEY_GSHEET) || "";
+  const el = document.getElementById("welcome-gsheet-status");
+  if (url) {
+    el.textContent = "Đã kết nối Link Google Sheet ✓";
+    el.style.color = "var(--emerald-dark)";
+  } else {
+    el.textContent = "Lưu nội bộ (Chưa gắn link Sheet)";
+    el.style.color = "var(--slate-600)";
+  }
+}
+
+function saveLocalRecord(rec) {
+  const arr = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
+  arr.unshift(rec);
+  localStorage.setItem(KEY_HIST, JSON.stringify(arr));
+}
+
+function syncGoogleSheet(rec) {
+  const url = localStorage.getItem(KEY_GSHEET) || "";
+  const line = document.getElementById("res-sync-line");
+  if (!url) {
+    line.innerHTML = `💾 Kết quả đã được lưu an toàn trên thiết bị. (Giáo viên có thể gắn link Google Sheet tại nút <strong>Google Sheet & GV</strong>)`;
+    return;
+  }
+  line.innerHTML = `<span style="color:var(--primary);">⏳ Đang tự động gửi kết quả lên Google Sheet của cô Trần Thị Hải Như...</span>`;
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(rec)
+  })
+    .then(() => {
+      line.innerHTML = `<span style="color:var(--emerald-dark);">✅ Đã tự động ghi nhận điểm số của <strong>${rec.name}</strong> vào Google Sheet!</span>`;
+    })
+    .catch(() => {
+      line.innerHTML = `<span style="color:var(--amber);">⚠️ Đã lưu kết quả trên máy (Lỗi kết nối mạng khi gửi Google Sheet).</span>`;
+    });
+}
+
+function openTeacherModal() {
+  playSound("click");
+  document.getElementById("inp-teacher-pwd").value = "";
+  document.getElementById("teacher-modal").classList.add("open");
+}
+
+function closeTeacherModal() {
+  document.getElementById("teacher-modal").classList.remove("open");
+}
+
+function unlockTeacher() {
+  if (document.getElementById("inp-teacher-pwd").value === "admin2026") {
+    playSound("correct");
+    document.getElementById("teacher-gate").style.display = "none";
+    document.getElementById("teacher-body").style.display = "block";
+    document.getElementById("inp-gsheet-link").value = localStorage.getItem(KEY_GSHEET) || "";
+    renderAdminTable();
+  } else {
+    playSound("wrong");
+    showToast("Mật khẩu quản trị không đúng!", "error");
+  }
+}
+
+function toggleScriptGuide() {
+  const b = document.getElementById("script-guide-box");
+  b.style.display = b.style.display === "none" ? "block" : "none";
+}
+
+function copyScriptSnippet() {
+  const code = document.getElementById("code-apps-script").textContent;
+  const ta = document.createElement("textarea");
+  ta.value = code;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  ta.remove();
+  showToast("Đã sao chép mã Google Apps Script!", "success");
+}
+
+function saveGSheetLink() {
+  const link = document.getElementById("inp-gsheet-link").value.trim();
+  localStorage.setItem(KEY_GSHEET, link);
+  refreshGSheetIndicator();
+  playSound("correct");
+  showToast(link ? "Đã lưu liên kết Google Sheet thành công!" : "Đã xóa liên kết Google Sheet.", "success");
+}
+
+function renderAdminTable() {
+  const list = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
+  document.getElementById("hist-total-num").textContent = list.length;
+  const tbody = document.getElementById("admin-hist-tbody");
+  tbody.innerHTML = "";
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--slate-400);">Chưa có dữ liệu bài làm nào.</td></tr>`;
+    return;
+  }
+  list.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td style="font-size:12px; color:var(--slate-500);">${r.timestamp}</td>
+      <td><strong>${r.name}</strong></td>
+      <td style="color:var(--primary); font-weight:700;">${r.className}</td>
+      <td style="font-size:12px;">${r.mode}</td>
+      <td>${r.correctCount}</td>
+      <td style="color:var(--emerald-dark); font-weight:800;">${r.score10}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// =========================================================================
+// ZERO-DEPENDENCY PURE JS NATIVE .XLSX (OOXML SPREADSHEETML + ZIP) GENERATOR
+// =========================================================================
+function xmlEscape(val) {
+  return String(val == null ? "" : val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function getExcelColName(colIdx) {
+  let name = "";
+  let n = colIdx + 1;
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    name = String.fromCharCode(65 + rem) + name;
+    n = Math.floor((n - 1) / 26);
+  }
+  return name;
+}
+
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32Bytes(u8) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) {
+    crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildStoredZipBlob(files) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  files.forEach(file => {
+    const nameBytes = encoder.encode(file.name);
+    const dataBytes = encoder.encode(file.content);
+    const crc = crc32Bytes(dataBytes);
+    const size = dataBytes.length;
+
+    // Local File Header (30 bytes + filename)
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lView = new DataView(localHeader.buffer);
+    lView.setUint32(0, 0x04034b50, true); // Signature
+    lView.setUint16(4, 20, true);         // Version needed (2.0)
+    lView.setUint16(6, 0x0800, true);     // UTF-8 filename flag
+    lView.setUint16(8, 0, true);          // Compression method: 0 (STORE)
+    lView.setUint16(10, 0, true);         // Mod time
+    lView.setUint16(12, 0x0021, true);    // Mod date
+    lView.setUint32(14, crc, true);       // CRC-32
+    lView.setUint32(18, size, true);      // Compressed size
+    lView.setUint32(22, size, true);      // Uncompressed size
+    lView.setUint16(26, nameBytes.length, true);
+    lView.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+
+    localParts.push(localHeader, dataBytes);
+
+    // Central Directory File Header (46 bytes + filename)
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cView = new DataView(centralHeader.buffer);
+    cView.setUint32(0, 0x02014b50, true); // Signature
+    cView.setUint16(4, 20, true);         // Version made by
+    cView.setUint16(6, 20, true);         // Version needed
+    cView.setUint16(8, 0x0800, true);     // UTF-8 flag
+    cView.setUint16(10, 0, true);         // Compression: STORE
+    cView.setUint16(12, 0, true);         // Mod time
+    cView.setUint16(14, 0x0021, true);    // Mod date
+    cView.setUint32(16, crc, true);       // CRC-32
+    cView.setUint32(20, size, true);      // Compressed size
+    cView.setUint32(24, size, true);      // Uncompressed size
+    cView.setUint16(28, nameBytes.length, true);
+    cView.setUint16(30, 0, true);
+    cView.setUint16(32, 0, true);
+    cView.setUint16(34, 0, true);
+    cView.setUint16(36, 0, true);
+    cView.setUint32(38, 0, true);
+    cView.setUint32(42, offset, true);    // Relative offset of local header
+    centralHeader.set(nameBytes, 46);
+
+    centralParts.push(centralHeader);
+    offset += localHeader.length + dataBytes.length;
+  });
+
+  const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const eView = new DataView(eocd.buffer);
+  eView.setUint32(0, 0x06054b50, true);   // End of central directory signature
+  eView.setUint16(4, 0, true);
+  eView.setUint16(6, 0, true);
+  eView.setUint16(8, files.length, true);
+  eView.setUint16(10, files.length, true);
+  eView.setUint32(12, centralSize, true);
+  eView.setUint32(16, offset, true);
+  eView.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  });
+}
+
+function createXlsxWorkbookBlob(rows, colWidths) {
+  const colsXml = colWidths
+    .map((w, idx) => `<col min="${idx + 1}" max="${idx + 1}" width="${w}" customWidth="1"/>`)
+    .join("");
+
+  const sheetRowsXml = rows.map((row, rIdx) => {
+    const rowNum = rIdx + 1;
+    const isHeader = rIdx === 0;
+    const cellsXml = row.map((val, cIdx) => {
+      const ref = `${getExcelColName(cIdx)}${rowNum}`;
+      const styleAttr = isHeader ? ` s="1"` : ` s="2"`;
+      if (typeof val === "number" && !Number.isNaN(val)) {
+        return `<c r="${ref}"${styleAttr}><v>${val}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr"${styleAttr}><is><t>${xmlEscape(val)}</t></is></c>`;
+    }).join("");
+    return `<row r="${rowNum}"${isHeader ? ` ht="24" customHeight="1"` : ""}>${cellsXml}</row>`;
+  }).join("");
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+  const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Ket_Qua_Anh_11" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+  const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF4F46E5"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFD1D5DB"/></left>
+      <right style="thin"><color rgb="FFD1D5DB"/></right>
+      <top style="thin"><color rgb="FFD1D5DB"/></top>
+      <bottom style="thin"><color rgb="FFD1D5DB"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">
+      <alignment horizontal="center" vertical="center" wrapText="1"/>
+    </xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">
+      <alignment vertical="center" wrapText="1"/>
+    </xf>
+  </cellXfs>
+</styleSheet>`;
+
+  const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colsXml}</cols>
+  <sheetData>${sheetRowsXml}</sheetData>
+</worksheet>`;
+
+  return buildStoredZipBlob([
+    { name: "[Content_Types].xml", content: contentTypesXml },
+    { name: "_rels/.rels", content: rootRelsXml },
+    { name: "xl/workbook.xml", content: workbookXml },
+    { name: "xl/_rels/workbook.xml.rels", content: workbookRelsXml },
+    { name: "xl/styles.xml", content: stylesXml },
+    { name: "xl/worksheets/sheet1.xml", content: sheet1Xml }
+  ]);
+}
+
+function exportXLSXFile() {
+  const list = JSON.parse(localStorage.getItem(KEY_HIST) || "[]");
+  if (!list.length) {
+    showToast("Chưa có dữ liệu để xuất file Excel (.xlsx)!", "warning");
+    return;
+  }
+
+  const rows = [
+    [
+      "STT",
+      "Thời gian nộp",
+      "Họ và tên",
+      "Lớp",
+      "Chế độ làm bài",
+      "Số câu đúng",
+      "Điểm hệ 10",
+      "Thời gian làm",
+      "Số từ Writing 1",
+      "Số từ Writing 2",
+      "Câu làm sai"
+    ]
+  ];
+
+  list.forEach((r, idx) => {
+    const numericScore = parseFloat(r.score10);
+    rows.push([
+      idx + 1,
+      r.timestamp || "",
+      r.name || "",
+      r.className || "",
+      r.mode || "",
+      r.correctCount || "",
+      Number.isNaN(numericScore) ? (r.score10 || "") : numericScore,
+      r.timeTaken || "",
+      Number(r.w1Words || 0),
+      Number(r.w2Words || 0),
+      r.wrongList || ""
+    ]);
+  });
+
+  const colWidths = [7, 22, 26, 12, 36, 15, 14, 15, 16, 16, 36];
+  const blob = createXlsxWorkbookBlob(rows, colWidths);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Ket_qua_On_tap_Cuoi_HK1_Anh11.xlsx";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  playSound("correct");
+  showToast("Đã tải xuống bảng điểm định dạng chuẩn Microsoft Excel (.xlsx)!", "success");
+}
+
+function clearSavedHistory() {
+  localStorage.removeItem(KEY_HIST);
+  renderAdminTable();
+  showToast("Đã xóa lịch sử bài làm trên máy.", "info");
+}
+
+document.addEventListener("DOMContentLoaded", refreshGSheetIndicator);
+</script>
+</body>
+</html>
